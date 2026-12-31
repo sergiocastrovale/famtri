@@ -43,7 +43,7 @@ family-tree/
     familysearch_public.mjs     read a dead person's public FamilySearch page and climb to the parents (no login)
     familysearch_public_import.py  add those ancestors and siblings, as unconfirmed
     immich_sync.py              pull portraits from your own Immich (needs your API key)
-  references/           data format, research routes & archive APIs, fan spec, photo methods
+  references/           data format, research routes & archive APIs for every district, old handwriting, fan spec, photo methods
 profissoes/
   SKILL.md              companion skill: document each person's occupation, sourced
   references/sources.md where occupations appear, by source type (generic)

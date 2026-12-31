@@ -193,7 +193,6 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 2. **Recent generations (≈1900–today), including living people.** Civil registry (in Portugal: from 1911),
    obituary sites/newspapers, notary deeds, cemetery and funeral-home pages, press and public pages —
    routes and the consent protocol in `references/research.md` ("Recent & living people"). Screenshot each hit.
-3. **Parish registers (before ≈1911).** Start at **tombo.pt** for every parish: it lists the books, the archive
    For anyone who died in the last ten years or so, search the death notices first (`scripts/atesempre.mjs`): one can name both parents, and the owner can say at once
    whether the address or trade fits. Do it before building a theory from shared surnames and parishes.
    When the municipal archive indexed its military registers, run `scripts/recruits.py` on the tree: birth dates and brothers for every couple at once.
@@ -202,6 +201,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    Search the municipal and district catalogues for each dead grandparent by full name: `scripts/archeevo_search.py "<name>" --phrase "<name>"`.
    Keep hits that have no scan with `scripts/archeevo_capture.py`. A shared surname and parish is a lead: ask the owner about the
    people around it (employer, partner, godparent) before joining anyone, because one answer often settles it.
+3. **Parish registers (before ≈1911).** Find the district in `references/research.md` ("Every district, Madeira and the Azores"): where its books are, how to
+   search them and what is blocked. Read `references/paleography.md` before the first book. Start at **tombo.pt** for every parish: it lists the books, the archive
    that holds each one and its id, and links any family-reconstitution database for that parish
    (`references/research.md`, "tombo.pt first"). Then download
    whole books: `python3 -I scripts/archeevo_book.py <id> <dir>` for Archeevo archives

@@ -421,6 +421,8 @@ Never a source for the tree. They say where to look; the register page decides.
 - **After emigration:** surnames are cut, swapped or translated (João/John, Joaquim/Jack, Pereira/Perry). Search the ship and the birthplace too.
 
 ## Reading old registers
+Formulas, letters, abbreviations, dates and the reading method: `references/paleography.md`. Read it before the first book.
+
 - **Someone born after 1911 with unknown parents:** go to the parish of a brother or a cousin and read the baptisms 20 to 45 years earlier. The margin notes give
   each boy's later marriage and death: keep those who carry the surname and married a few years before the person was born. That leaves two or three
   couples to ask the family about. Give them a fact they may remember: the mother's first name, a death year, the parish.
