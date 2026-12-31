@@ -29,6 +29,8 @@ IGNORE = """__pycache__/
 books/
 # documents kept out of git
 extra/
+# exports for other programs: made from tree.json, may hold private data
+*.ged
 """
 TREE = {"lang": "pt-PT", "footer": "As fontes estão em cada ficha.", "root": "eu", "focus": "eu",
         "people": {"eu": {"name": "?", "sur": "", "status": "family", "direct": True, "src": "A própria pessoa."}},

@@ -287,6 +287,16 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 - **`extra/`** holds the documents the owner wants out of git; see
   `references/data-format.md`. They still reach the built site. Back this folder up: git does not.
 
+
+## Taking the tree to another program
+When the owner wants the tree in MyHeritage, Ancestry, Geneanet or Gramps, or asks for a "GEDCOM":
+`python3 -I scripts/gedcom.py tree.json tree.ged` (version 5.5.1, the one every program reads).
+- **Living people are left out** unless the owner asks for them (`--include-living`): the file usually ends up on a public website. Read the list of
+  people left out, and look at the notes it warns about, before handing the file over.
+- What is not proven says so in a note, unknown parents are left out, and people marked as disproven do not go.
+- Write it next to `tree.json`, never in `site/`. It is not in git: it can be made again at any time. Photos and scans do not go with it.
+- `tree.json` stays the original. Changes made in the other program do not come back.
+
 ## What makes it good
 Built into the site (keep them working when you change it):
 - Every page, the login included, is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`.

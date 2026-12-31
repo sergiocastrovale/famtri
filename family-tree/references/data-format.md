@@ -99,6 +99,11 @@ tight crop; extra pages of the same doc go to `images/<key>__<tag>.<ext>` (liste
 from cards but is left off the wall. Full-resolution originals of every consulted page live in `docs/`
 and are referenced from the doc's `files`.
 
+## Export
+`scripts/gedcom.py` writes the tree as GEDCOM 5.5.1. `born` and `died` become dates when they follow the writing conventions of `SKILL.md`; other text is kept as a phrase. Someone who died on an unknown
+date needs `"died": "data desconhecida"`, or counts as possibly living and is left out. A baptism is recognised by the title `Batismo` in the person's own `docs`, and a marriage by the title
+`Casamento com …` on both spouses. `place` has no event of its own, so it goes out as a residence.
+
 ## extra/
 `extra/images/` and `extra/docs/` hold documents kept out of git. `files` paths may point there, and the site build reads
 `extra/images` too. Where one is absent, the site shows «(não disponível de momento)» in its place.

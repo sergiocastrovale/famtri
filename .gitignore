@@ -9,3 +9,5 @@ dist/
 books/
 # documents kept out of git
 extra/
+# exports for other programs: made from tree.json, may hold private data
+*.ged

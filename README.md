@@ -43,6 +43,7 @@ Later, you can ask things like:
 - **Honest labels.** Each person shows how sure we are: proven, probable or possible.
 - **Brothers and sisters too,** not just the direct line.
 - **Portuguese or English** pages.
+- **You can take it with you.** Ask for a GEDCOM file to open the tree in another program. Living people are left out unless you ask.
 
 ## What it looks like
 
