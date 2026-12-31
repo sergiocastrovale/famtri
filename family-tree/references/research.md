@@ -211,6 +211,14 @@ bracket, and at least two corroborating sources (or one + family confirmation).
 ## Elsewhere
 
 - FamilySearch (free login; the user logs in): indexed records + full-book images ("Images" tab).
+  - **Public tree, no login: try it first for every dead grandparent.** `ancestors.familysearch.org/en/<ID>/<name>` shows dates, parents, siblings, spouse.
+    `node scripts/familysearch_public.mjs --search "Given|Surnames"` tries the site's own quick search (few results, weak on place); the owner's own search
+    or a web search with the years may find more. Then
+    `node scripts/familysearch_public.mjs docs/web_familysearch <url> --up 5 --spouse` saves the page and climbs, and
+    `python3 -I scripts/familysearch_public_import.py tree.json --pages docs/web_familysearch --match <tree id>=<ID>` adds them (preview first, then `--write`).
+    Volunteers type it, most pages say "Sources (0)", and some links are wrong. **Check every ancestor in the archive's index on the exact birth date**, with the
+    parents: in one family 17 of 23 matched, and one father turned out to be "unknown" in the record. Keep `prov` until then.
+    Places are sometimes put in the wrong town (`--place` mends them). Living people are hidden.
   - **Indexed search:** `familysearch_search.py` with the `FS_COOKIE` env var (the Cookie header of the
     owner's logged-in session). The owner logs in themselves; never store or commit the cookie, and never
     inspect cookies of other sites.

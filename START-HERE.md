@@ -38,6 +38,8 @@ family-tree/
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
     familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)
+    familysearch_public.mjs     read a dead person's public FamilySearch page and climb to the parents (no login)
+    familysearch_public_import.py  add those ancestors and siblings, as unconfirmed
     immich_sync.py              pull portraits from your own Immich (needs your API key)
   references/           data format, research routes & archive APIs, fan spec, photo methods
 profissoes/
