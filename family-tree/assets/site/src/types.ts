@@ -32,6 +32,15 @@ export interface CardDetail {
   note?: string
   link?: string
   gradeWhy?: string
+  ruledOut?: RuledOut[]
+}
+
+/** Someone who looked like this person, or like a parent, and is not */
+export interface RuledOut {
+  who: string
+  why: string
+  src?: string
+  url?: string
 }
 
 export interface Doc {

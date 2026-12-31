@@ -8,6 +8,7 @@ One file drives the whole site. `scripts/build.py` validates it and writes the J
   "lang": "pt-PT",                 // "pt-PT" or "en" built in; add a language in site/src/i18n
   "footer": "HTML",
   "root": "me",                    // the person the tree is about ("tu" / "you" in the texts)
+  "privateLogin": true,            // optional: the public login page does not show the root's name
   "focus": "me",                   // optional: who is in the centre when the page opens (default root)
   "people": {
     "<id>": {
@@ -27,6 +28,7 @@ One file drives the whole site. `scripts/build.py` validates it and writes the J
       "sib": ["<id>"],             // siblings a record names although the shared parents are unknown (read both ways)
       "half": 1,                   // half-sibling, when the other parent is unknown so it cannot be computed
       "link": "https://…",         // optional web page about the person (e.g. a family database), shown on the card
+      "ruledOut": [{"who": "name, dates, place", "why": "what excludes them", "src": "record that shows it", "url": "optional"}],   // plain text; candidates checked and rejected
       "docs": [["YYYY-MM-DD", "title", "short text (HTML)", "<doc key or null>"]]
     }
   },
@@ -60,7 +62,7 @@ One file drives the whole site. `scripts/build.py` validates it and writes the J
 ```
 
 ## How the page uses it
-- **Page title.** Not part of the data: every page, the login too, is `famtri - A História de <root's nick or first name>` (`build.py`). The login page is public, so that name is visible without the password.
+- **Page title.** Not part of the data: every page, the login too, is `famtri - A História de <root's nick or first name>` (`build.py`). The login page is public, so that name is visible without the password, unless `privateLogin` is true.
 - **Focus.** The top switcher puts any person in the centre (`/tree?focus=<name>` in the URL; a person card adds `/tree/<name>`). Every page follows. Scope =
   focus + ancestors + children, plus the siblings of all of them in Extended. Relations ("avô paterno", "sogra", "avô de Duarte") are computed from
   `parents` and `partners` relative to the focus; `role` is only a fallback.
@@ -99,19 +101,24 @@ tight crop; extra pages of the same doc go to `images/<key>__<tag>.<ext>` (liste
 from cards but is left off the wall. Full-resolution originals of every consulted page live in `docs/`
 and are referenced from the doc's `files`.
 
+## Export
+`scripts/gedcom.py` writes the tree as GEDCOM 5.5.1. `born` and `died` become dates when they follow the writing conventions of `SKILL.md`; other text is kept as a phrase. Someone who died on an unknown
+date needs `"died": "data desconhecida"`, or counts as possibly living and is left out. A baptism is recognised by the title `Batismo` in the person's own `docs`, and a marriage by the title
+`Casamento com …` on both spouses. `place` has no event of its own, so it goes out as a residence.
+
 ## extra/
 `extra/images/` and `extra/docs/` hold documents kept out of git. `files` paths may point there, and the site build reads
 `extra/images` too. Where one is absent, the site shows «(não disponível de momento)» in its place.
 
 ## What the site loads
 `scripts/build.py <tree.json> <images> site/public` writes `data/tree.json` (what every page needs), `data/cards.json`
-(`src`, `note`, `link`, `gradeWhy`: loaded with the first card), `data/docs.json` (transcriptions and references: loaded
+(`src`, `note`, `link`, `gradeWhy`, `ruledOut`: loaded with the first card), `data/docs.json` (transcriptions and references: loaded
 with the first document), `img/thumb/` (560 px previews) and `img/full/`. Only changed images are redone.
 
 ## Validation (build fails on)
 Unknown ids in `root`, `focus`, `parents`, `children`, `partners`, `stories`, `press.people`, `places.people`,
-`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`.
-Warnings: places without coordinates, stories with neither doc nor person or without a marked `[[name]]`, people without a name or without `src`, a site that differs from the skill's copy.
+`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`; a `ruledOut` entry without `who` or `why`.
+Warnings: places without coordinates, stories with neither doc nor person or without a marked `[[name]]`, people without a name or without `src`, a `ruledOut` entry without `src`, a site that differs from the skill's copy.
 
 **Before every build, also run the traceability audit** (stricter than the build):
 `python3 -I scripts/audit.py tree.json --images images` — see the script's docstring for the full check

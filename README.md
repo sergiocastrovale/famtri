@@ -29,6 +29,20 @@ You talk to an AI coding assistant. It asks what your family knows, looks for th
 
 It will ask you questions first. Answer what you can.
 
+**On Windows,** run this once before step 2. Without it Claude Code may not find the skills:
+
+```bash
+python family-tree/scripts/fix_windows_links.py
+```
+
+### Without Claude Code
+
+Use any AI coding assistant that can read files and run commands on your computer. Open it in the folder from step 1 and send this one message:
+
+> Read START-HERE.md, family-tree/SKILL.md and family-tree/ONBOARDING.md in this folder and follow them. Start my family tree here. First ask me the questions in ONBOARDING.md, a few at a time, in my language, and do not search for anyone before I answer. Check that Node.js and Python with Pillow are installed, and tell me how to install what is missing.
+
+A chat that cannot open files or run commands can help with the questions and with reading a page, but it cannot build the website.
+
 **The most useful thing you can tell it:** where your grandparents were born (the parish or village). That is what opens the archives.
 
 Later, you can ask things like:
@@ -43,6 +57,7 @@ Later, you can ask things like:
 - **Honest labels.** Each person shows how sure we are: proven, probable or possible.
 - **Brothers and sisters too,** not just the direct line.
 - **Portuguese or English** pages.
+- **You can take it with you.** Ask for a GEDCOM file to open the tree in another program. Living people are left out unless you ask.
 
 ## What it looks like
 
@@ -113,13 +128,13 @@ Explains the sources to your relatives.
 Your family's names, documents and photos are saved in this folder.
 
 - Never put your copy in a **public** place online. If you upload it to GitHub, make it **private**.
-- The website stays on your computer unless you ask to put it online. Online, it needs a password. Its login page shows the first name of the main person.
+- The website stays on your computer unless you ask to put it online. Online, it needs a password. Its login page shows the first name of the main person, unless you ask to hide it.
 - Living people are only searched if you say so. Children are never searched.
 - Passwords are yours: you log in yourself. The assistant never needs them.
 
 ## Good to know
 
-- **Built in Portugal.** The research guides cover Portuguese archives, with the most detail for the north (Braga and Porto areas). For other places the method and website work, but the assistant has to find the sources as it goes.
+- **Built in Portugal.** The research guides cover every district, Madeira and the Azores, with the most detail for the north (Braga and Porto areas). For other countries the method and website work, but the assistant has to find the sources as it goes.
 - Research takes many sessions. Some records are not online, and some certificates cost money.
 
 ## More

@@ -102,6 +102,19 @@ function centre() {
       </ul>
     </div>
     <div v-if="detail?.note" class="note" v-html="detail.note" />
+    <div v-if="detail?.ruledOut?.length" class="dlist">
+      <h5>{{ t.ruledOut }}</h5>
+      <ul class="srcs">
+        <li v-for="candidate in detail.ruledOut" :key="candidate.who">
+          <s>{{ candidate.who }}</s>
+          <p>{{ candidate.why }}</p>
+          <small v-if="candidate.url || candidate.src">
+            <a v-if="candidate.url" :href="candidate.url" target="_blank" rel="noopener">{{ candidate.src || t.openSrc }} ↗</a>
+            <template v-else>{{ candidate.src }}</template>
+          </small>
+        </li>
+      </ul>
+    </div>
 
     <ChipList v-if="parents.length" :title="t.parents" :ids="parents" />
     <ChipList

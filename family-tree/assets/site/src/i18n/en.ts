@@ -77,6 +77,7 @@ export const strings: Strings = {
   tr_unc: { wk: 'source not confirmed', fm: 'told by the family, not confirmed' },
   sourcesH: 'Links to the sources',
   openDb: 'Open the page in the database',
+  ruledOut: 'Candidates ruled out',
   search: 'Search',
   menu: 'Menu',
   searchPh: 'Search a person, document or section…',

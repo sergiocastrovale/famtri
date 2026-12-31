@@ -26,17 +26,29 @@ family-tree/
     audit.py                    traceability audit (run before every build)
     story_candidates.py         lists what in the tree may be worth a story (reads only)
     archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
+    archeevo_capture.py         keep a catalogue record that has no scan (text + screenshots)
     archeevo_book.py            download a whole Archeevo book
+    recruits.py                 match the tree with indexed military registers: birth dates, parents, brothers
     siblings.py                 for every couple, list children who are not in the tree yet
     geneweb.py                  read parish family databases (GHP, Universidade do Minho)
     porgener.py                 search PorGener; list parents for each ancestor where the tree stops
     porgener_import.py          add the ancestors and siblings of the people you matched there
     geneweb_import.py           add all the ancestors and siblings such a base knows
+    atesempre.mjs               search recent death notices (north of Portugal): full names, birth, parents
+    margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
+    geneapt.py                  search GeneaPT: parish records and passports of the whole country (no login)
     familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)
+    familysearch_public.mjs     read a dead person's public FamilySearch page and climb to the parents (no login)
+    familysearch_public_import.py  add those ancestors and siblings, as unconfirmed
     immich_sync.py              pull portraits from your own Immich (needs your API key)
-  references/           data format, research routes & archive APIs, fan spec, photo methods
+    gedcom.py                   export the tree for other programs (GEDCOM), without living people
+    check_skills.py             prove that the skills work on their own (new project, audit, build)
+    check_links.py              find dead links in the guides
+    take_from_project.py        copy improvements from a private project to the public repo, stopping at private data
+    fix_windows_links.py        make Claude Code find the skills on Windows (run once)
+  references/           data format, research routes & archive APIs for every district, old handwriting, fan spec, photo methods
 profissoes/
   SKILL.md              companion skill: document each person's occupation, sourced
   references/sources.md where occupations appear, by source type (generic)
@@ -55,6 +67,7 @@ profissoes/
    URL + read-only API key — you log in yourself, the agent never sees your passwords); and your
    **consent decisions** (may living people be researched online, at what detail level, how sensitive
    findings are approved). Keys go in environment variables, never in files that get committed.
+   On Windows, in a copy made with `git clone`, run `python family-tree/scripts/fix_windows_links.py` once.
 3. **Start your own tree:** the agent asks the questions in `ONBOARDING.md`, runs `new_project.py <folder>` and fills in your `tree.json` (format: `references/data-format.md`),
    beginning with what your family knows (marked `family`), then researches archive by archive.
    Every claim needs a saved document image; every round ends with a clean audit, a zero-warning

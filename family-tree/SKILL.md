@@ -70,6 +70,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    **Keep every find of reasonable quality**, with an honest status, instead of discarding it: a database entry not yet
    checked, a child who died unnamed ("Criança sem nome"), a record that names only the mother (say so in the `note`).
    Leave out only entries with no data at all, and candidates the documents contradict.
+   **A rejected candidate is a result too:** record it in `ruledOut` of the person it was taken for (or whose parent it seemed to be), with who it was, why
+   not, and the source. Without that, the next session finds the same namesake and checks it again.
 5. **Stories must be about the person's own relatives** (or the person). A curiosity about the
    parish where no ancestor is involved does not go in. The page sorts by the year of the document; `rank` breaks ties.
    A story is title, text and source only: **no highlight word, year or number above the title** (no `big` field).
@@ -134,6 +136,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
     - **Record the search, not only the finds:** `siblings[<id>] = ["complete|partial|none|unsearched", "what was read"]`
       for every direct person. `complete` needs the parents' whole child-bearing period covered (index, book or
       database). `audit.py` warns when it is missing. The page shows it on the card.
+     - **A remembered "aunt" or "uncle" may be an in-law.** Ask "by blood or by marriage?", and check the margin notes of the known brothers and sisters:
+      they name the spouses. While nobody knows, set `grade` to `unres` and say in the `note` what the possibilities are.
     - **Same name twice:** a child who died young often passed the name on. Two baptisms are two people.
       Keep both, and say which one is the ancestor and why («Dedução: …» if no record says so).
     - **Half-siblings:** give each child its own `[father, mother]`; the page works out "meio-irmão". When only a
@@ -191,7 +195,17 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 2. **Recent generations (≈1900–today), including living people.** Civil registry (in Portugal: from 1911),
    obituary sites/newspapers, notary deeds, cemetery and funeral-home pages, press and public pages —
    routes and the consent protocol in `references/research.md` ("Recent & living people"). Screenshot each hit.
-3. **Parish registers (before ≈1911).** Start at **tombo.pt** for every parish: it lists the books, the archive
+   For anyone who died in the last ten years or so, search the death notices first (`scripts/atesempre.mjs`): one can name both parents, and the owner can say at once
+   whether the address or trade fits. Do it before building a theory from shared surnames and parishes.
+   When the municipal archive indexed its military registers, run `scripts/recruits.py` on the tree: birth dates and brothers for every couple at once.
+   For someone born after the online births end, go through the parents' civil marriage ("Civil registers online" in `references/research.md`).
+   Then look for each dead grandparent in FamilySearch's public tree (`scripts/familysearch_public.mjs`, `references/research.md`), then prove each link.
+   Search the municipal and district catalogues for each dead grandparent by full name: `scripts/archeevo_search.py "<name>" --phrase "<name>"`.
+   Keep hits that have no scan with `scripts/archeevo_capture.py`. A shared surname and parish is a lead: ask the owner about the
+   people around it (employer, partner, godparent) before joining anyone, because one answer often settles it.
+   When a lead turns out wrong, say so to the owner, add it to `ruledOut` on the person's card and mark it REFUTED in `RESEARCH.md`, so nobody follows it again.
+3. **Parish registers (before ≈1911).** Find the district in `references/research.md` ("Every district, Madeira and the Azores"): where its books are, how to
+   search them and what is blocked. Read `references/paleography.md` before the first book. Start at **tombo.pt** for every parish: it lists the books, the archive
    that holds each one and its id, and links any family-reconstitution database for that parish
    (`references/research.md`, "tombo.pt first"). Then download
    whole books: `python3 -I scripts/archeevo_book.py <id> <dir>` for Archeevo archives
@@ -206,6 +220,13 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    give ten generations in minutes. It is a derived source (`prov`); confirm each link on the register page.
    Then run `python3 -I scripts/porgener.py --leads tree.json --in <district code>` (PorGener): for each ancestor where the tree
    stops it lists who they could be and their parents. Repeat it after each round, and check the parish is covered (`--coverage`).
+   Search the couple in GeneaPT as well, in any district: `python3 -I scripts/geneapt.py --first <child> --father "<name>" --mother "<name>"`. It is an index, partly read by a
+   machine: open the page before you believe it.
+   When an archive does not open, follow "When an archive is blocked" in `references/research.md`; it has the e-mail to send.
+   Before you write that someone is not in a book, check that you could read every name in the range: if not, read it again larger, or log it as not settled.
+   Where the margin has only a first name, the parents are in the text: use `--whole`.
+   For books of about 1860–1911 without an index, `python3 -I scripts/margin_sheets.py <book> <first> <last> <prefix>` puts the margins
+   side by side: the names of six images at a glance.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
 4. **Scale with agents.** For a book of 200+ images, split image ranges across sub-agents with a shared
    brief: targets (names, places, date windows), the exact crop/notes format, and "report only, I verify".
@@ -271,9 +292,29 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 - **`extra/`** holds the documents the owner wants out of git; see
   `references/data-format.md`. They still reach the built site. Back this folder up: git does not.
 
+- **The login page is public**, and its tab shows the root person's first name. If the owner does not want that, set `"privateLogin": true` in `tree.json`: the
+  login then says only "famtri". The pages behind it keep their title.
+
+## Taking the tree to another program
+When the owner wants the tree in MyHeritage, Ancestry, Geneanet or Gramps, or asks for a "GEDCOM":
+`python3 -I scripts/gedcom.py tree.json tree.ged` (version 5.5.1, the one every program reads).
+- **Living people are left out** unless the owner asks for them (`--include-living`): the file usually ends up on a public website. Read the list of
+  people left out, and look at the notes it warns about, before handing the file over.
+- What is not proven says so in a note, unknown parents are left out, and people marked as disproven do not go.
+- Write it next to `tree.json`, never in `site/`. It is not in git: it can be made again at any time. Photos and scans do not go with it.
+- `tree.json` stays the original. Changes made in the other program do not come back.
+
+## Checking the skills themselves
+- After a change to the site, the build or a script: `python3 scripts/check_skills.py`. It makes an empty project from a clean copy, audits it, exports it and
+  builds it, and any warning is a failure. In the public repo GitHub runs it on every push, on Linux and Windows.
+- `python3 -I scripts/check_links.py` finds dead links in the guides (weekly on GitHub).
+- **Improvements made in a private family project** go to the public repo only with `python3 -I scripts/take_from_project.py <project> <public repo>`, which stops
+  if it finds a name, id, document or address of the family. It cannot recognise everything: read the diff too.
+
 ## What makes it good
 Built into the site (keep them working when you change it):
-- Every page, the login included, is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`.
+- Every page is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`. The login has the same
+  title, or only `famtri` with `privateLogin`.
 - **Direct / Extended**, in the top bar of every page. Direct (default) shows the direct line only. Extended adds
   the siblings: small circles beside the couple in Tree (same text size: the reader zooms and scrolls), a "+7" mark
   in the open pedigree, and the siblings' records, stories, places, timeline entries and list rows. The choice is remembered (`localStorage`, `?ext=1`). The card always lists siblings and
@@ -282,6 +323,7 @@ Built into the site (keep them working when you change it):
 - Each person's card contains *their* documents in date order with crops you can open for the transcription,
   where names are tagged `[[Name|role]]`.
 - Stories are short, specific, sourced and about someone in the tree (rule 15). The year stands inline before the title.
+- **Candidates ruled out** (`ruledOut`) are listed on the card, struck through, with the reason and the source.
 - **Document gallery:** every crop on one wall (filter by type, search); the viewer has prev/next, "who appears"
   chips that highlight the line, the tree people named in it, and side-by-side comparison with related documents.
 - **Places:** click a parish to list its people and their documents; a year slider shows the family spreading.
