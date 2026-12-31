@@ -39,6 +39,7 @@ def run(what, *command, cwd=None, quiet=r"(?!)"):
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")   # a Windows console cannot show every character the build prints
     py = sys.executable
     start = os.path.join(TOP, "START-HERE.md")
     if os.path.exists(start):
@@ -52,6 +53,7 @@ def main():
             sys.exit("FAILED CLAUDE.md and family-tree/assets/CLAUDE.md differ: keep the two copies equal")
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        tmp = os.path.realpath(tmp)   # Windows may give a short name (RUNNER~1), which the site build takes for another folder
         skills, project = os.path.join(tmp, "skills"), os.path.join(tmp, "project")
         for name in ("family-tree", "profissoes"):
             if os.path.isdir(os.path.join(TOP, name)):
