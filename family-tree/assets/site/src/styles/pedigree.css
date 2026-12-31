@@ -1,0 +1,165 @@
+.ocrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.ocrumb button {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  border-radius: 99px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 14.5px;
+}
+.ocrumb button.cur {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.ocrumb em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+.ocrumb i {
+  font-style: normal;
+  color: var(--gold);
+}
+.oscroll {
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.otree {
+  position: relative;
+}
+.otree svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.otree svg path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+.ob {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 34px 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--s1);
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ob.b {
+  border-left-color: var(--s2);
+}
+.ob.ofoc {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--card));
+}
+.ob.prov {
+  border-style: dashed;
+}
+.ob.ghost {
+  border: 1px dashed var(--rule);
+  background: transparent;
+  cursor: default;
+}
+.ob b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 15.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ob span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ob small {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ob.ghost b {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.ogo {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+/* narrow screens: a list, each generation one step further in */
+.otree.compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+.otree.compact .ob {
+  position: relative;
+  min-height: 68px;
+  padding: 8px 56px 8px 14px;
+}
+.otree.compact .ob b {
+  font-size: 17px;
+}
+.otree.compact .ob span {
+  font-size: 15px;
+}
+.otree.compact .ob small {
+  line-height: 1.6;
+  font-size: 10px;
+  white-space: normal;
+}
+.otree.compact .ogo {
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+@media (max-width: 1199px) {
+  .ocrumb button {
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+}

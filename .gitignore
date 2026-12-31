@@ -1,0 +1,11 @@
+__pycache__/
+*:Zone.Identifier
+.env*
+!.env.example
+node_modules/
+dist/
+.vercel/
+# whole books while they are being read; the pages used are copied to docs/
+books/
+# documents kept out of git
+extra/

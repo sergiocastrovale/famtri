@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# written by family-tree/scripts/build.py
+public/data/
+public/img/
+.env
+.env.*
+!.env.example
+.vercel/

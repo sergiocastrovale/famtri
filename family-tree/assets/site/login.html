@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Entrar</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/login.css" />
+  </head>
+  <body>
+    <form method="post" action="/login">
+      <h1>Entrar</h1>
+      <p id="error" role="alert">Utilizador ou palavra-passe errados.</p>
+      <label>Utilizador<input name="user" autocomplete="username" required autofocus /></label>
+      <label>
+        Palavra-passe<input name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit">Entrar</button>
+    </form>
+    <script>
+      if (location.search === '?error') document.getElementById('error').classList.add('show')
+    </script>
+  </body>
+</html>

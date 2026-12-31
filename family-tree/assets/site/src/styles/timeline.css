@@ -1,0 +1,177 @@
+.chron {
+  list-style: none;
+  max-width: 900px;
+  position: relative;
+}
+.chron::before {
+  content: '';
+  position: absolute;
+  left: 69px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.ch-e,
+.ch-h {
+  display: grid;
+  grid-template-columns: 60px 110px minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 14px 0;
+  align-items: start;
+}
+.ch-y {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--gold);
+  text-align: right;
+}
+.ch-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  cursor: zoom-in;
+  box-shadow: 0 10px 20px -14px rgba(40, 30, 20, 0.6);
+}
+.ch-tx small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.ch-tx h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 3px 0 4px;
+}
+.ch-tx p {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.ch-who {
+  margin-top: 8px;
+}
+.ch-h {
+  padding: 6px 0;
+}
+.ch-h span {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: right;
+  padding-top: 3px;
+}
+.ch-h b {
+  grid-column: 2/4;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7d6436;
+  background: rgba(168, 135, 79, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .ch-e {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+  .ch-e .ch-img {
+    grid-column: 2;
+  }
+  .ch-e .ch-tx {
+    grid-column: 2;
+  }
+  .ch-h {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+  .ch-h b {
+    grid-column: 2;
+  }
+  .chron::before {
+    left: 52px;
+  }
+  .ch-y {
+    font-size: 17px;
+  }
+  .ch-img img {
+    max-width: 180px;
+  }
+}
+/* the years, always at hand: a column beside the timeline */
+.chron-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.chron-page .chron {
+  flex: 1;
+}
+.years {
+  order: 1;
+  flex: none;
+  position: sticky;
+  top: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 2px;
+  max-height: calc(100vh - 88px);
+  overflow: auto;
+}
+.years button {
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.years button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.ch-e {
+  scroll-margin-top: 76px;
+}
+/* narrow screens: one row that scrolls sideways, under the header */
+@media (max-width: 1199px) {
+  .chron-page {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .years {
+    order: 0;
+    top: 68px;
+    z-index: 3;
+    display: flex;
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    background: var(--card);
+    scrollbar-width: none;
+  }
+  .years::-webkit-scrollbar {
+    display: none;
+  }
+  .years button {
+    flex: none;
+    height: 32px;
+  }
+  .ch-e {
+    scroll-margin-top: 128px;
+  }
+}

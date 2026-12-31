@@ -1,0 +1,101 @@
+.stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+.story {
+  background: var(--card);
+  padding: 28px 26px;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px -30px rgba(40, 30, 20, 0.35);
+}
+.story h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.story p {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.story .person {
+  display: inline-block;
+  padding: 0 9px;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: var(--paper-2);
+  color: var(--ink);
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.story .person:hover,
+.story .person:focus-visible {
+  background: var(--gold);
+  color: var(--card);
+}
+.story blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+}
+.story .ded {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.story .lnk {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  cursor: pointer;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.via {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.via b {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+@media (max-width: 760px) {
+  .stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.story .year {
+  margin-right: 0.45em;
+  color: var(--gold);
+}

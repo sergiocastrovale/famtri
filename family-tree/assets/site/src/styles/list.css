@@ -1,0 +1,91 @@
+.plist input {
+  font-family: var(--serif);
+  font-size: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  max-width: 100%;
+}
+.plist table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--serif);
+  font-size: 15px;
+  margin-top: 12px;
+}
+.plist-scroll {
+  overflow-x: auto;
+}
+.plist th button {
+  border: 0;
+  background: none;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.plist th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: left;
+  font-weight: 400;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+.plist td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.plist tr:hover td {
+  background: var(--card);
+  cursor: pointer;
+}
+@media (max-width: 1199px) {
+  .plist th,
+  .plist td {
+    padding: 8px 6px;
+    vertical-align: top;
+  }
+  .plist th {
+    letter-spacing: 0.06em;
+  }
+  .plist th button {
+    text-align: left;
+    white-space: nowrap;
+    padding: 4px 8px 4px 0;
+  }
+  .plist th button.on {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  /* the name takes what the two narrow columns leave */
+  .plist td:not(:first-child) {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .plist td svg {
+    fill: none;
+    stroke: currentColor;
+    vertical-align: -1px;
+  }
+  /* the same colour and size as the death year under it */
+  .plist .born {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  .plist .born i {
+    font-style: normal;
+    font-size: 8.5px;
+  }
+  .plist td small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+}

@@ -1,0 +1,79 @@
+.how {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+.how-lede {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+}
+.how h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 34px 0 10px;
+}
+.how ul {
+  padding-left: 20px;
+}
+.how li + li {
+  margin-top: 6px;
+}
+.how-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+.how-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px;
+}
+.how-stats dd {
+  font-family: var(--serif);
+  font-size: 30px;
+}
+.how-stats dt {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.how ul.how-grades {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+.how-grades li {
+  display: grid;
+  grid-template-columns: 150px 3.5ch 1fr;
+  gap: 10px;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.how-grades .chip {
+  justify-self: start;
+}
+.how-grades b {
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .how-grades li {
+    grid-template-columns: 1fr auto;
+  }
+  .how-grades li > span:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1201px) {
+  .how,
+  .view:has(.how) .sec-head {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+}

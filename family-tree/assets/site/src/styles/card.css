@@ -1,0 +1,271 @@
+.sibst {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 8px 0 0;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 27, 24, 0.2);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+}
+/* in the tree the person marked stays sharp behind the card */
+.app.is-tree .scrim {
+  backdrop-filter: none;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(520px, 100vw);
+  background: var(--card);
+  z-index: 41;
+  box-shadow: -30px 0 60px -30px rgba(40, 30, 20, 0.35);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.drawer-enter-from,
+.drawer-leave-to {
+  transform: translateX(102%);
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+.d-body.more h2 {
+  font-size: 26px;
+  margin: 0 40px 10px 0;
+}
+.ms-i {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.ms-i p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ms-i a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* on the tree tab the person card is a centred dialog */
+.app.is-tree .drawer {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  height: auto;
+  max-height: 86vh;
+  width: min(600px, calc(100vw - 24px));
+  border-radius: 20px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 40px 90px -30px rgba(40, 30, 20, 0.6);
+}
+.app.is-tree .drawer-enter-active,
+.app.is-tree .drawer-leave-active {
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
+}
+.app.is-tree .drawer-enter-from,
+.app.is-tree .drawer-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -47%) scale(0.97);
+}
+.close {
+  position: sticky;
+  top: 16px;
+  float: right;
+  margin: 16px 16px -54px 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 99px;
+  border: 0;
+  background: rgba(250, 247, 241, 0.85);
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 2;
+}
+.d-photo {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.d-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.d-body {
+  padding: 28px 34px 48px;
+}
+.d-head h2,
+.d-body h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 14px 0 6px;
+  overflow-wrap: anywhere;
+}
+.d-head h2 em {
+  color: var(--ink-2);
+}
+.gwhy {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+.rl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.d-ctr {
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 99px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 14.5px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px 16px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 3px;
+}
+.facts dd {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.facts dd.muted {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.note {
+  margin-top: 24px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  padding: 18px 20px;
+  background: var(--paper);
+  border-left: 2px solid var(--gold);
+}
+.dlist {
+  margin-top: 28px;
+}
+.dlist h5 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.di {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.di time {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gold);
+  padding-top: 3px;
+}
+.di b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16px;
+  display: block;
+}
+.di p {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.di img {
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 3px;
+  cursor: zoom-in;
+  box-shadow: 0 14px 30px -18px rgba(40, 30, 20, 0.5);
+}
+@media (max-width: 760px) {
+  .d-body {
+    padding: 24px 20px 40px;
+  }
+}
+/* a closing card no longer catches clicks */
+.drawer-leave-active,
+.fade-leave-active {
+  pointer-events: none;
+}
+.d-head {
+  padding: 24px 68px 20px 34px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+}
+.d-head h2 {
+  margin: 0 0 8px;
+}
+@media (max-width: 760px) {
+  .d-head {
+    padding-left: 20px;
+  }
+}
+.srcs {
+  list-style: none;
+}
+.srcs li {
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.srcs small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}

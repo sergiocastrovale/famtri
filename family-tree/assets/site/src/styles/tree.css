@@ -1,0 +1,242 @@
+.tree-page {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  min-height: 0;
+}
+.treestage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+.app.is-tree .foot {
+  display: none;
+}
+.tree {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--serif);
+}
+.tree.drag {
+  cursor: grabbing;
+}
+.tree .ln {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.tree .cp {
+  fill: var(--c);
+  opacity: 0.16;
+}
+.tree text {
+  text-anchor: middle;
+}
+.tree .n {
+  cursor: pointer;
+  outline: none;
+}
+.tree .ov {
+  fill: var(--c);
+  transition: opacity 0.2s;
+}
+.tree .n:hover .ov {
+  opacity: 0.82;
+}
+.tree .n.me .ov {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.tree .n:focus-visible .ov {
+  stroke: var(--gold);
+  stroke-width: 8;
+}
+.tree .dr {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+.tree .mb {
+  cursor: pointer;
+  outline: none;
+}
+.tree .mb rect {
+  fill: var(--card);
+  stroke: var(--c);
+  stroke-width: 1.5;
+}
+.tree .mb text {
+  fill: var(--c);
+  font-size: 16px;
+}
+.tree .mb:hover rect {
+  fill: var(--paper-2);
+}
+.tree .mb:focus-visible rect {
+  stroke: var(--gold);
+  stroke-width: 4;
+}
+.tree .ht {
+  fill: url(#famht);
+  pointer-events: none;
+}
+.tree .mono {
+  font-size: 46px;
+  fill: #fff;
+}
+.tree .t3 {
+  fill: var(--gold-d, #8a5a1c);
+  font-style: italic;
+}
+.tree .sb .mono {
+  font-size: 28px;
+}
+.tree .t1 {
+  fill: var(--ink);
+}
+.tree .t2 {
+  fill: var(--ink-2);
+}
+.tree .unk .ov {
+  fill: var(--paper-2);
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.tree .unk text {
+  fill: var(--ink-2);
+}
+.t-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 34px;
+  overflow: hidden;
+  list-style: none;
+  background: var(--card);
+  border-right: 1px solid var(--rule);
+}
+.t-rail li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-left: 4px solid var(--c);
+  border-top: 1px solid var(--card);
+}
+.t-rail button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.t-rail button:hover {
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.t-rail button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+.zoomb button {
+  display: grid;
+  place-items: center;
+}
+.t-rail span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+/* the header leaves the bar free */
+.app.is-tree .who-in {
+  padding-left: 46px;
+}
+/* focus mode: everything fades but the way between the two people chosen */
+.zoomb.fb {
+  height: 58px;
+  gap: 8px;
+  padding: 0 7px;
+}
+.zoomb.fb button {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+.zoomb.fb button svg {
+  width: 20px;
+  height: 20px;
+}
+.zoomb.fb .trace {
+  width: auto;
+  border-radius: 99px;
+  padding: 0 20px;
+  font-family: var(--serif);
+  font-size: 17px;
+  white-space: nowrap;
+}
+.zoomb.fb .trace[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.trace-ends {
+  position: absolute;
+  right: 12px;
+  /* just above the controls */
+  bottom: 78px;
+  z-index: 2;
+  max-width: calc(100% - 58px);
+  height: auto;
+  margin: 0;
+  padding: 10px 18px;
+  font-family: var(--serif);
+  font-size: 17px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.tree .lit {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4px;
+  /* the same thickness on screen, however far out */
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tree.traced :is(.ln, .cp, .unk, .mb, .n:not(.on, .mark)) {
+  opacity: 0.12;
+}
+.tree.picking .mb {
+  cursor: default;
+}
+.tree .n.end .ov {
+  stroke: var(--gold);
+  stroke-width: 9;
+}
+/* the person whose card was opened last */
+.tree .n.mark .ov {
+  stroke: var(--gold);
+  stroke-width: 12;
+}

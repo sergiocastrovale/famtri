@@ -1,0 +1,109 @@
+.ovl {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  background: rgba(30, 26, 20, 0.3);
+  backdrop-filter: blur(2px);
+  display: flex;
+  padding: 12vh 16px 16px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.ovl.right {
+  justify-content: flex-end;
+  padding: 64px 12px 16px;
+}
+.ovl-box {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.ovl.right .ovl-box {
+  width: min(420px, 100%);
+}
+.ovl-h {
+  padding: 16px 18px 6px;
+  font-family: var(--serif);
+  font-size: 19px;
+}
+.ovl-h small {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.ovl-box input {
+  margin: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: var(--serif);
+  font-size: 17px;
+  background: var(--paper);
+  outline: none;
+  color: var(--ink);
+}
+.ovl-r {
+  overflow: auto;
+  padding: 4px 8px 10px;
+}
+.ovl-g {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 12px 10px 4px;
+}
+.ovl-r button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.ovl-r button:hover,
+.ovl-r button.on,
+.ovl-r button.sel {
+  background: var(--paper-2);
+}
+.ovl-r img,
+.ovl-r i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  font-family: var(--serif);
+  color: var(--ink-3);
+  font-style: italic;
+}
+.ovl-r b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16px;
+}
+.ovl-r small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}

@@ -1,0 +1,250 @@
+# Where to look
+
+## Portugal
+
+### tombo.pt first
+tombo.pt is a free index of Portuguese parish books. Open it before any archive, for every parish:
+1. District: `https://tombo.pt/d/braga` lists municipalities.
+2. Municipality: `https://tombo.pt/m/faf` (Fafe), `/m/gmr` (Guimarães) lists parishes.
+3. Parish: `https://tombo.pt/f/<code>` lists every book with its years, its archive and the archive's id,
+   ready for `archeevo_book.py` or `digitarq_book.py`. It also lists books held elsewhere, and **external
+   resources**: indexes, transcriptions and family databases. Read that last block: it is the fastest way back.
+Books without an index in the archive catalogue still appear here. Record the parish code in `RESEARCH.md`.
+
+### Family databases of the Universidade do Minho (CITCEM-GHP)
+Researchers rebuilt whole families from the registers of some Minho parishes. Address:
+`http://www.ghp.ics.uminho.pt/geneweb/gwd.exe?b=<base>;lang=pt;<query>`; script: `scripts/geneweb.py`.
+- Bases seen (Dec 2026): Fafe `estoraos ribeiros sgens antime aroesromao aroesstacristina golaes medelo moreirarei passos
+  pedraido quinchaes travassos`; Guimarães `spaio sebas oliveira fermentoes azurem mesao`. Others are linked from tombo.pt.
+- Queries: search `m=NG;p=<given>;n=<surname>;t=PN`; person `p=<given>;n=<surname>;oc=<n>` or `i=<id>;oc=<n>`.
+  Particles are dropped ("Costa Silva", not "Costa da Silva"). Accents matter little.
+- Children who did not marry in the parish have "?" as surname. "(solteira)" describes a mother; it is not a name.
+- **Derived source.** Save the page, cite it, and keep the person `prov` with a `gradeWhy` saying the register page
+  is still to be checked. Upgrade to `ok` only after reading the original.
+- One person can have two pages, in two parishes or twice in one. Compare dates and spouses before adding both.
+- Mistakes happen. When a base and the margin note of a baptism give different death dates, publish both.
+
+**Importing a whole base.** `scripts/geneweb_import.py` adds every ancestor a base knows, and the siblings of each, in one run:
+1. Find the page of someone already in the tree. Check dates, parents and spouse against a record you have read.
+2. Set `link` on that person to the page's address, and add the parish to `places`.
+3. Run it without `--write` and read the list; then with `--write`. Pages are saved in `docs/GHP_<base>/<id>.html`.
+4. Repeat for each base; a marriage or a "natural de" says which parish comes next.
+5. Review by hand: people "already in the tree", the same person in two bases, surnames cut in the wrong place, twins, a parent
+   who only has a first name. Then set the `siblings` status of the new ancestors (`partial`: the books are still unread).
+
+### PorGener, the national genealogical repository (Casa de Sarmento, Universidade do Minho)
+`https://porgener.csarmento.uminho.pt`, free, no login; script: `scripts/porgener.py`. The same kind of reconstruction as the GHP
+bases, in **one** database (1.4 million people in Dec 2026), so it follows people from parish to parish. Use it after
+the GHP bases, and first for anyone who came "from outside".
+- Coverage in Dec 2026: all of Fafe (224,000 people), the town of Guimarães and parishes around it (246,000), part of Celorico
+  de Basto (32,000). Almost nothing for Vizela, Vieira do Minho, Lousada, Marco de Canaveses or Santo Tirso. Check with `--coverage`:
+  a parish with a handful of people has not been read, so finding nobody there means nothing.
+- `--leads tree.json --in 3` takes each ancestor without parents and lists who it could be, with a score and the parents.
+  A name alone proves nothing. Accept a match on a full date, or on the spouse plus several children; then open the page.
+- Then `porgener_import.py tree.json --match <tree id>=<PorGener id>,… --pages docs/PorGener`: read the preview, then `--write`.
+  Add the parishes it lists to `places` (coordinates: OpenStreetMap). "Concelho de Lisboa" as place of death means it was left blank.
+- **Proving a lead that hangs from a duplicate:** read the child's marriage, then the baptism of a grandchild, which from about 1760 names all four
+  grandparents and their hamlet. A marriage alone can be wrong: a priest can give a parent the wrong name. Two other records
+  against one settle it; say so in the document's `plain`. `archeevo_book.py --every 30` finds the year, `--pages a-b` fetches only what you need.
+- **The same surname is not the same family.** Place-name surnames (Vale, Costa, Ribeiro) arose separately all over the country. When an ancestor carries the
+  owner's surname but sits on another line, say so on the card and in the report, always with the side and the path. Search each line where
+  *that* line lived: ask the owner where every grandparent lived before choosing an archive.
+- The same person can appear twice, with parents spelt differently. Compare both.
+- **Derived source**, like GHP: save the page in `docs/PorGener/<id>.html` (`--save`), cite the id, keep the person `prov`. GHP and
+  PorGener share their origin, so agreement between them is not a second proof. Only the register page is.
+
+### Archives
+- **Parish registers** (batismos, casamentos, óbitos, c. 1550–1911) are in district archives and some
+  municipal ones. Many run **Archeevo**: catalogue pages `/descriptions/<id>` (public; `/viewer/descriptions/<id>` asks for a login), API
+  `/api/descriptions/<id>` (UnitTitle, dates, Parent) and `/api/descriptions/<id>/digitalobjects`.
+  - Arquivo Municipal Alfredo Pimenta (Guimarães): archeevo.amap.pt. Its index names both parents in most baptisms
+    from about 1800, and includes some civil births after 1911.
+  - Arquivo Distrital de Braga: pesquisa.adb.uminho.pt. Arquivo Distrital do Porto and the other ADs: digitarq.arquivos.pt (Torre do Tombo network).
+  - Some archives block foreign IPs or bots: a VPN to PT, or the user's own browser session, may be needed.
+- **Civil registry (1911+):** conservatórias; records under 100 years need a paid certidão (online at
+  registo.justica.gov.pt, about €10 each, needs conservatória + number + year; blocks VPN IPs). Users find this
+  expensive: offer it once with the register numbers ready, never as the default route.
+- **Archeevo images:** `/api/descriptions/<id>/digitalobjects` → each file's `DisseminationURL` →
+  `/api/storage/storageobject?objectId=<url-encoded vault://…>` returns the JPEG. Same on AMAP and ADB.
+  Search: `/api/descriptions/search?filter.*.ContainsAllWords=…&perPage=100` with `Accept: application/json`;
+  catalogue text often drops accents and "de/da" ("Maria Conceicao Silva"), so search both forms.
+- **ADB from abroad / Starlink:** all of uminho.pt (ADB, Hemeroteca) can time out while the rest of the web works.
+  Ask the user to turn the VPN on instead of retrying.
+- **Digitarq (digitarq.arquivos.pt) — API method** (public, no login; base `https://digitarq.arquivos.pt/api`):
+  - Search units: `GET /api/docs/search?query=…&archiveCode=ADVRL&max=100&fromIndex=N` — archiveCode
+    **without** the "PT/" prefix; add `&dateInitial=YYYY-01-01&dateFinal=YYYY-12-31` to narrow. Some fonds
+    (e.g. certain towns' civil registers) are not indexed by town name: locate them by walking the
+    archive's unit tree (`GET /api/rdigital/<parentId>` lists children) or via tombo.pt.
+  - List a unit's images: `GET /api/rdigital/<unitId>?max=1000` → `results[].id` in page order
+    (page N of the book = Nth result; keep this mapping — it gives the mXXXX page numbers).
+  - Image: `GET /api/rdigital/dissemination?fileId=<id>` (full page); `…/rdigital/thumb?fileId=<id>` (small).
+  - Book-level viewer: `https://digitarq.arquivos.pt/fileViewer/<unitId>?isRepresentation=false`.
+  - Deep link to the exact page (a doc's `url`): `…/api/rdigital/dissemination?fileId=<id>`.
+  - Rate limit: HTTP 429 — pause ~1.2–2 s between downloads and back off on 429 (the bundled scripts do
+    this); the details endpoint can answer 403/422 under load while search keeps working.
+  - Long downloads (hundreds of pages) run as a **background process**, not in a foreground shell that
+    can die mid-way. Scripts: `digitarq_book.py` (units/ranges), `digitarq_search_index.py` (ranges +
+    labelled contact sheets for reading indexes, optional OCR term).
+- **Civil registers online stop around 100 years ago** (in Braga, books after 1924 are not online). The ADB has
+  yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),
+  with ditto marks for repeated surnames. Good for spotting clusters (several children of one surname in a week),
+  never proof: list the register numbers so the family can ask the Conservatória for the full records.
+- **Hospital deaths** are registered in the hospital's parish (Braga: Hospital de São Marcos → S. João do Souto).
+- **Recent deaths:** funeral-home pages and local obituary sites (with photos) — screenshot them.
+- **Notary deeds** (escrituras, partilhas) in district/municipal archives often name all heirs.
+- **Inquirições de genere** (priests' ancestry checks) can give 3–4 generations at once.
+
+- **Newspapers (Minho):** Hemeroteca of Casa de Sarmento, hm.csarmento.uminho.pt (OCR, poor): Correio do Minho
+  and Diário do Minho **only to 1950**; Guimarães/Famalicão titles later. AquaLibri (aqualibri.cimcavado.pt):
+  Amares, Vila Verde, Barcelos, Esposende papers. For Braga dailies after 1950: Biblioteca Pública de Braga
+  (paper/microfilm). An open web search rarely finds pre-1990 local deaths; say so and go to these.
+
+- **Press about relatives (1995+):** Arquivo.pt full-text API (`arquivo.pt/textsearch?q=…`, JSON) and Google
+  News RSS (`news.google.com/rss/search?q=…&hl=pt-PT`). Professionals publish under a short form of their name
+  ("Paula Silva Lopes", not the full civil name): ask for it, search both. Save a capture of each hit (replay URL
+  with `noFrame`) and crop the paragraph that names them. A name match alone stays "provável" until the user confirms.
+
+## Recent & living people (1911–today)
+
+**Consent protocol (non-negotiable).** Online research about living people runs only for the owner's own
+relatives, only after the owner explicitly asks for it, and only in public sources. Every finding is
+screenshot-kept and stays `prov` until the owner confirms; family-supplied facts are `family`. Never record
+addresses, phone numbers, ID numbers, health or financial data of living people. The owner approves how much
+living-people detail the published file carries. Deceased people (any era) have no restriction beyond rule 6.
+
+Free routes, best first:
+- **Notarial deeds in the municipal archive** (`archeevo_search.py "<full name>"`): in Guimarães the catalogue entry of deeds up to the
+  1970s names everyone who signed, with spouses, heirs and firms. The best source for people born after 1911: search each brother and
+  sister by full name and compare the entries, because the catalogue has slips in names. General
+  web searches for the same people found almost nothing. Keep out of the tree the sums, debts and mortgages of the living.
+- **Death notices** (`atesempre.pt` and funeral homes in the north): give parents, birthplace and dates. A notice that names a relative with a
+  different spouse is a lead, not a match: ask the owner before adding anything.
+- **FamilySearch collections to open for the north** (free login): Braga parish books 1530–1912
+  (`familysearch.org/search/collection/1913410`), Porto parish books 1535–2006 (`/1913408`), Braga priest applications 1596–1911 (`/2125025`:
+  each file proves the candidate's parents and grandparents), passport registers and files 1800–1946 (`/1925427`: age,
+  birthplace, parents, destination; for anyone who left for Brazil). The passports come from the Arquivo Distrital de Braga, are images
+  to page through, and some users could not open them. If so, search the archive's own catalogue for "passaporte".
+- **FamilySearch "Images" collections** (`familysearch.org/search/image/index`): some Portuguese districts have
+  browsable civil-registration scans past 1911 (image-only, not indexed, free login; VPN not needed). Check the
+  catalogue for the concelho before anything else — e.g. "Portugal, Vila Nova de Famalicão" / "Ponte de Lima",
+  "Registo civil". Baptisms up to ~1910s–20s are usually open; the 100/75/50-year rule is applied per collection.
+- **Diocesan archives** hold post-1911 parish books (baptisms/marriages) that district archives don't publish:
+  Braga (Arcebispado) for Famalicão parishes; Viana do Castelo for Ponte de Lima. Catalogues are often offline —
+  ask the family to enquire at the **parish office (secretaria paroquial)**, which keeps its own books and issues
+  baptismal certificates to the baptised person or close relatives (usually free or a small donation).
+- **Funeral-home and obituary pages** (free, recent deaths, often with photo, surviving relatives list, parish
+  and date): screenshot the whole notice. Notice names of surviving siblings/children — often the only public
+  source linking living relatives.
+- **Municipal cemetery portals** (many câmaras publish searchable burial records): confirm death date, burial
+  place, sometimes age → birth year.
+- **arquivo.pt textsearch + Google News RSS** (press 1995+) — see above; professionals publish under short names.
+- **Careers with postings** (GNR, police, army, customs, railway): each move leaves records in a new town, and children are born along the way. Ask the family for
+  rank, order of the postings and any service booklet or photo in uniform. The personal file held by the force itself names parents and birthplace: a close relative
+  has to ask for it in writing. For men who also did army service, see the Arquivo Histórico Militar (ahm-exercito.defesa.gov.pt). A web search by name rarely finds
+  those who served before the 1990s, and it offers similar names: check the full surname.
+- **Arquivo.pt finds living and recent relatives that a normal web search misses** (old school, club and festival pages, book previews with dedications). Search
+  each full name and each rare surname pair in quotes. A matching name and town is a lead, not proof: ask the owner before it goes on a card.
+- **Arquivo.pt limits its page viewer:** several pages at once give "503, too busy", and it lasts. Ask for one page at a time; if refused, stop and look for the
+  live page. News agency stories (Lusa) are repeated by many sites, so search a sentence of the story to find a copy that still opens. Read the page before
+  naming an institution: a search snippet and a web address are easy to misread.
+- **Public professional/association pages** (LinkedIn, ordens, clubes, empresas, associações, public Facebook
+  posts): screenshot, `prov` until the owner confirms. Never log in as anyone; never scrape private content.
+- **Family-held documents** (photos of baptism/marriage certificates, BI/cartão de cidadão of relatives who
+  consent, photos, obituary cards, funeral recordações): ask the owner — a photographed certificate is a primary
+  document (`ok` once read at full resolution).
+- Paid certidões (registo.justica.gov.pt) unlock records behind the 100/75/50-year wall, but offer them only if
+  the owner asks; free routes first.
+
+Cross-check a living person's identity before recording: full name match, right concelho/freguesia, right age
+bracket, and at least two corroborating sources (or one + family confirmation).
+
+## Elsewhere
+
+- FamilySearch (free login; the user logs in): indexed records + full-book images ("Images" tab).
+  - **Indexed search:** `familysearch_search.py` with the `FS_COOKIE` env var (the Cookie header of the
+    owner's logged-in session). The owner logs in themselves; never store or commit the cookie, and never
+    inspect cookies of other sites.
+  - **Book images (DGS films):** enumerate a film's ARKs with `POST /search/filmdatainfo/film-data`
+    (`{"type":"film-data","loggedIn":true,"sessionId":<fssessionid>,"args":{"dgsNum":"00XXXXXXX",…}}`),
+    then the full-res image `GET /service/records/storage/deepzoomcloud/dz/v1/3:1:{ARK}/$dist` with
+    headers `Authorization: Bearer <fssessionid>`, `Accept: application/session-v1+json`,
+    `Origin`/`Referer` = familysearch.org and a real browser User-Agent.
+  - Images frequently answer **403** to curl/scripts — then use the owner's real browser (separate
+    profile, debug port) and save every page you read. Catalogue and full-text search often work only in
+    the real browser too. Sessions expire (401): ask the owner for a fresh cookie.
+- National/state archives; Geneanet; local newspaper archives; emigration passenger lists.
+
+## Finding every sibling (rule 13)
+
+Work couple by couple, cheapest route first:
+1. **Index search by the parents:** `scripts/siblings.py tree.json --only <id>`. The catalogue matches words, so
+   one spelling misses the others (Queirós/Queiroz, Amélia/Amália, Natividade/Natevidade) and common names return
+   thousands of records. The script searches each parent alone, then the pair, then year by year, and compares loosely.
+   With hand searches, do the same: never trust a single query.
+2. **Family database** of the parish, when there is one: compare its list of children with the index. Two lists that
+   agree make the status `complete`.
+3. **Books without an index:** read them from the parents' marriage (or the first known child) until the mother is about 46.
+   Contact sheets at a readable size are enough to spot the parents' names; open each hit at full size. Families moved:
+   when the children stop or start suddenly, read the neighbouring parish, named in the baptism as the parents' origin.
+4. **Godparents:** "tio materno", "irmã do batizado", "avô" next to a name is a stated relationship. Someone named only
+   there still enters the tree, with `sib` or parents as proven.
+5. **Inheritance deeds and inventories** (escrituras, partilhas, inventários): one catalogue entry can name all the
+   heirs and their spouses. Search the dead parent's name with "herdeiros" or in the notary fonds.
+6. **Marriage books** prove the parents of both spouses. Read the marriage before trusting that two baptisms with the
+   same first name are the same person.
+
+Traps: page dates beat index dates (check the year at the top); folio and image numbers drift inside a book, so
+confirm the folio on the image; a second marriage makes half-siblings; a "Maria" may be known later as "Maria da
+Natividade". A child absent from the index is not proof of absence: write which years were read.
+
+## Full-book sweeps and documented negatives
+
+- Download whole books into a working area (e.g. `books/<book>/`, gitignored); copy every page that
+  supports a claim to `docs/<book>/` (rule 11) **before** writing the claim.
+- Sweep cover to cover, image by image; sub-agents with vision can read, but you verify every hit
+  yourself at full resolution (rule 3). Record the **exact swept ranges** in `RESEARCH.md`.
+- A negative is a finding only with its proof: «book X, pages a–b swept, no entry for Y». Check the
+  book's final images for covers/guards/blank leaves before assuming page order or that a book "ends"
+  at a given page.
+- Gaps matter: when a target's record falls in a range not digitised anywhere, record the gap and the
+  route that can close it (archive digitisation request, paid certificate, parish office, FamilySearch
+  film, in-person visit).
+
+- **Death books are selective.** Until about 1840 many priests recorded only people old enough for the sacraments. A child
+  missing from the deaths is not proof that it survived; look instead for the name given again to a later child.
+- **Check that the saved image is the right one:** open the file and find the entry before citing it. Folio and image numbers
+  differ by a fixed offset that changes inside a book; write the offset in `RESEARCH.md`.
+- **Read the deaths too, not only baptisms:** age, spouse, children alive, street, will and trade are often only there.
+- Follow the family to the neighbouring parishes when a death is missing: people died where their children lived.
+
+## Leads only: family trees and volunteer indexes
+Never a source for the tree. They say where to look; the register page decides.
+- **Geneall** (`geneall.net/pt`): forum and trees, strongest for noble and well-known families. Part of it is paid.
+- **Geneanet** (`pt.geneanet.org`): trees by members, free to read; the better search and partner indexes are paid. Its Portuguese parish
+  index (1570–1910) has the same name and years as FamilySearch's free "Portugal Baptisms": try that first. It blocks scripts, so
+  the owner has to open it in a browser. Do not try to get round the block.
+- **Repositório Histórico** (`repositoriohistorico.pt`): volunteers index parish books, parish priests and Holy Office (Santo Ofício) cases,
+  by district, municipality and parish. In Dec 2026 its security certificate had expired: read only, never log in or send data until it is renewed.
+- **Holy Office at the source:** Torre do Tombo, fonds `PT/TT/TSO` on Digitarq. The files of those who applied to be "familiar" prove
+  parents and grandparents. Worth a search for any priest, captain, notary or rich merchant before 1773.
+
+## Family-supplied transcriptions (spreadsheets, old notes)
+
+- Map the file first: format, sheets, columns, year/book coverage (install openpyxl/xlrd as needed).
+- Contrast with the tree: people absent from the tree (candidate relatives, godparents), divergences
+  (dates, names, parentage) to verify against images, and register numbers (fl./n.º) that map to pages.
+- Import only as `status:"prov"` + `src` naming file/sheet/line + an honest `gradeWhy` override
+  (rule 1): a family transcription is a lead, never proof. Record discrepancies in the person's `note`.
+- If the transcription covers books that are not digitised, it may be the only available witness — say
+  so in the `src` («por verificar no original») and list the originals still to check.
+
+## Reading old registers
+- Formula: "Aos N dias do mez de … nasceo/baptizei … filho legitimo de A e de sua mulher B, neto paterno de …".
+- Women often keep their own surnames and change them across records; men add surnames later.
+- "digo" = the priest correcting himself; "ut supra" = as above; "exposto" = foundling;
+  "dispensa" in a marriage = consanguinity (cousins); a margin note often holds the best story.
+- Write the dates as you read them and recheck the year at the top of the page.
+
+## Browser
+Use the user's real, up-to-date browser with a separate profile and a debug port when sites need login;
+never type passwords for the user. Avoid automation-mode browsers if sign-in pages refuse them.

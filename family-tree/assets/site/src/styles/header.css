@@ -1,0 +1,244 @@
+.who {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  padding-top: env(safe-area-inset-top);
+}
+.who-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+.menu,
+.extsw,
+.pill,
+.srch {
+  pointer-events: auto;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -14px rgba(40, 30, 20, 0.45);
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  min-width: 0;
+  max-width: 100%;
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu::-webkit-scrollbar {
+  display: none;
+}
+.menu a,
+.extsw button {
+  flex: none;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.menu a:hover {
+  color: var(--ink);
+}
+.menu a.on {
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.extsw {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 4px;
+}
+.extsw button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.menu a:focus-visible,
+.extsw button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.pill,
+.srch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+.pill {
+  padding: 0 14px 0 18px;
+  max-width: 60vw;
+}
+.pill span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pill svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.pill.other {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 10px 30px -14px rgba(40, 30, 20, 0.45);
+}
+.srch {
+  padding: 0 14px 0 16px;
+  color: var(--ink-2);
+}
+.srch kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.app.is-open .who {
+  opacity: 0;
+  pointer-events: none;
+}
+.app.is-open .who * {
+  pointer-events: none;
+}
+/* wide screens: the wrapper is not there, its children sit in the header row */
+.who-items {
+  display: contents;
+}
+.menu {
+  order: 1;
+}
+.pill {
+  order: 2;
+}
+.extsw {
+  order: 3;
+}
+.srch {
+  order: 4;
+}
+.burger {
+  display: none;
+}
+.menu-scrim {
+  display: none;
+}
+/* narrow screens: only Direta / Alargada and the hamburger; the rest opens under them */
+@media (max-width: 1199px) {
+  .who-in {
+    justify-content: flex-end;
+  }
+  .menu-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 27, 24, 0.55);
+    pointer-events: auto;
+  }
+  .menu-scrim.fade-enter-active,
+  .menu-scrim.fade-leave-active {
+    transition: opacity 0.2s;
+  }
+  .menu-scrim.fade-enter-from,
+  .menu-scrim.fade-leave-to {
+    opacity: 0;
+  }
+  /* the header and its menu stay above the overlay */
+  .who-in {
+    position: relative;
+  }
+  .burger {
+    order: 5;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    background: var(--card);
+    box-shadow: 0 10px 30px -14px rgba(40, 30, 20, 0.45);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .who-items {
+    display: none;
+  }
+  .who-items.open {
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(280px, calc(100vw - 24px));
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 30px 60px -20px rgba(40, 30, 20, 0.5);
+    pointer-events: auto;
+  }
+  .who-items .menu {
+    order: 3;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .who-items .menu a {
+    height: 44px;
+  }
+  .who-items .pill,
+  .who-items .srch {
+    justify-content: space-between;
+    max-width: none;
+    width: 100%;
+    padding: 0 14px;
+    box-shadow: none;
+  }
+  .who-items .srch {
+    order: 2;
+    justify-content: flex-start;
+  }
+  .who-items .srch kbd {
+    display: none;
+  }
+}

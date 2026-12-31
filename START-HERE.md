@@ -1,0 +1,85 @@
+# family-tree skill — START HERE
+
+A skill for an AI coding agent: it researches a family's genealogy in **real archives**
+(parish registers, civil records, newspapers, FamilySearch) and publishes the result as a
+**fast static website** (Vue) — big tree, per-person cards with every document and its
+transcription, stories, timeline, map, open pedigree and a searchable list. It covers the direct line **and the
+brothers and sisters of every person in it**; a **Direct / Extended** switch on every page shows or hides
+the siblings. A companion skill,
+`profissoes`, documents what each person **did for a living**, with the same sourcing rules.
+
+**This package contains no private data and no keys.** All names, documents and images in
+`examples/` are fictional. You provide your own family information, logins and keys (see below).
+
+## Contents
+
+```
+family-tree/
+  SKILL.md              the skill: rules, workflow, what makes a good page  ← agent reads this first
+  ONBOARDING.md         the questionnaire the agent must ask YOU before starting
+                        (initial family info, logins/keys, consent decisions) ← you fill this in
+  assets/CLAUDE.md      the working rules of a project: every improvement goes back into the skills
+  assets/site/          the complete website (Vue); new_project.py copies it into your project
+  scripts/
+    new_project.py              start a project, or save a changed site back into the skill
+    build.py                    checks tree.json, writes the site's data and images
+    audit.py                    traceability audit (run before every build)
+    archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
+    archeevo_book.py            download a whole Archeevo book
+    siblings.py                 for every couple, list children who are not in the tree yet
+    geneweb.py                  read parish family databases (GHP, Universidade do Minho)
+    porgener.py                 search PorGener; list parents for each ancestor where the tree stops
+    porgener_import.py          add the ancestors and siblings of the people you matched there
+    geneweb_import.py           add all the ancestors and siblings such a base knows
+    digitarq_book.py            download Digitarq book pages (rate-limit aware)
+    digitarq_search_index.py    page ranges + contact sheets for reading indexes
+    familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)
+    immich_sync.py              pull portraits from your own Immich (needs your API key)
+  references/           data format, research routes & archive APIs, fan spec, photo methods
+  examples/             a complete fictional family (tree.json + images) to learn from
+profissoes/
+  SKILL.md              companion skill: document each person's occupation, sourced
+  references/sources.md where occupations appear, by source type (generic)
+  scripts/occupation_audit.py   map which people already have a documented occupation
+```
+
+## How to use it
+
+1. **Install the skills** where your agent reads skills — copy both folders
+   (`family-tree/` and `profissoes/`), side by side, to `.claude/skills/` (Claude Code) or `.opencode/skills/`
+   (OpenCode) inside your project. Nothing else is needed: the website is inside the skill. Then tell the agent:
+   *"Use the family-tree skill to research my family tree."*
+2. **Answer the onboarding questions.** The agent will work through `ONBOARDING.md` with you:
+   your root person, parents and grandparents (with their **parishes** — the key to the archives),
+   siblings of each generation, photos and family stories; your **logins and keys** (FamilySearch session cookie, optional Immich
+   URL + read-only API key — you log in yourself, the agent never sees your passwords); and your
+   **consent decisions** (may living people be researched online, at what detail level, how sensitive
+   findings are approved). Keys go in environment variables, never in files that get committed.
+3. **Try the example first:**
+   ```bash
+   python3 -I family-tree/scripts/new_project.py /tmp/example --example
+   cd /tmp/example/site && cp .env.example .env    # choose a user, a password and a secret in .env
+   npm install && npm run dev
+   ```
+   Open the address it prints — that is the shape of your future site. Try the
+   **Direta / Alargada** switch at the top.
+4. **Start your own tree:** the agent runs `new_project.py <folder>` and fills in your `tree.json` (format: `references/data-format.md`),
+   beginning with what your family knows (marked `family`), then researches archive by archive.
+   Every claim needs a saved document image; every round ends with a clean audit, a zero-warning
+   build and a browser check. Once people exist, the `profissoes` skill can document their
+   occupations from the same documents.
+
+## Requirements
+
+- Node.js 20.19 or newer, for the website.
+- Python 3 with `Pillow` (plus `openpyxl`/`xlrd` only if you have family spreadsheets).
+- Internet access for the archives. Some Portuguese archives block foreign IPs — a VPN may be needed.
+- Optional: a free FamilySearch account (for indexed records and book images), an Immich photo
+  library (for portraits), budget for paid civil certificates (~€10 each) if you want records that
+  are not online.
+
+## Privacy
+
+The site stays on your computer by default. Nothing is uploaded anywhere unless you explicitly
+ask. Living people are researched online only with your explicit consent, and never with addresses,
+phone numbers, ID numbers or health/financial data.
