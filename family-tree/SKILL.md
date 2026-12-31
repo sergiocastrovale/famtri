@@ -70,6 +70,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    **Keep every find of reasonable quality**, with an honest status, instead of discarding it: a database entry not yet
    checked, a child who died unnamed ("Criança sem nome"), a record that names only the mother (say so in the `note`).
    Leave out only entries with no data at all, and candidates the documents contradict.
+   **A rejected candidate is a result too:** record it in `ruledOut` of the person it was taken for (or whose parent it seemed to be), with who it was, why
+   not, and the source. Without that, the next session finds the same namesake and checks it again.
 5. **Stories must be about the person's own relatives** (or the person). A curiosity about the
    parish where no ancestor is involved does not go in. The page sorts by the year of the document; `rank` breaks ties.
    A story is title, text and source only: **no highlight word, year or number above the title** (no `big` field).
@@ -201,6 +203,7 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    Search the municipal and district catalogues for each dead grandparent by full name: `scripts/archeevo_search.py "<name>" --phrase "<name>"`.
    Keep hits that have no scan with `scripts/archeevo_capture.py`. A shared surname and parish is a lead: ask the owner about the
    people around it (employer, partner, godparent) before joining anyone, because one answer often settles it.
+   When a lead turns out wrong, say so to the owner, add it to `ruledOut` on the person's card and mark it REFUTED in `RESEARCH.md`, so nobody follows it again.
 3. **Parish registers (before ≈1911).** Find the district in `references/research.md` ("Every district, Madeira and the Azores"): where its books are, how to
    search them and what is blocked. Read `references/paleography.md` before the first book. Start at **tombo.pt** for every parish: it lists the books, the archive
    that holds each one and its id, and links any family-reconstitution database for that parish
@@ -287,6 +290,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 - **`extra/`** holds the documents the owner wants out of git; see
   `references/data-format.md`. They still reach the built site. Back this folder up: git does not.
 
+- **The login page is public**, and its tab shows the root person's first name. If the owner does not want that, set `"privateLogin": true` in `tree.json`: the
+  login then says only "famtri". The pages behind it keep their title.
 
 ## Taking the tree to another program
 When the owner wants the tree in MyHeritage, Ancestry, Geneanet or Gramps, or asks for a "GEDCOM":
@@ -299,7 +304,8 @@ When the owner wants the tree in MyHeritage, Ancestry, Geneanet or Gramps, or as
 
 ## What makes it good
 Built into the site (keep them working when you change it):
-- Every page, the login included, is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`.
+- Every page is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`. The login has the same
+  title, or only `famtri` with `privateLogin`.
 - **Direct / Extended**, in the top bar of every page. Direct (default) shows the direct line only. Extended adds
   the siblings: small circles beside the couple in Tree (same text size: the reader zooms and scrolls), a "+7" mark
   in the open pedigree, and the siblings' records, stories, places, timeline entries and list rows. The choice is remembered (`localStorage`, `?ext=1`). The card always lists siblings and
@@ -308,6 +314,7 @@ Built into the site (keep them working when you change it):
 - Each person's card contains *their* documents in date order with crops you can open for the transcription,
   where names are tagged `[[Name|role]]`.
 - Stories are short, specific, sourced and about someone in the tree (rule 15). The year stands inline before the title.
+- **Candidates ruled out** (`ruledOut`) are listed on the card, struck through, with the reason and the source.
 - **Document gallery:** every crop on one wall (filter by type, search); the viewer has prev/next, "who appears"
   chips that highlight the line, the tree people named in it, and side-by-side comparison with related documents.
 - **Places:** click a parish to list its people and their documents; a year slider shows the family spreading.

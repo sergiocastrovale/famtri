@@ -50,6 +50,7 @@ export interface Strings {
   tr_focus: string
   noSrc: string
   openDb: string
+  ruledOut: string
   sourcesH: string
   search: string
   menu: string

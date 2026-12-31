@@ -71,6 +71,11 @@ for pid, p in people.items():
         errs.append(f"{pid}.status: '{p.get('status')}' (ok|prov|family|unk|inf)")
     if p.get("grade") not in (None, "proven", "prob", "poss", "unres", "disp", "fam", "inf", "unk"):
         errs.append(f"{pid}.grade: '{p.get('grade')}'")
+    for r in p.get("ruledOut", []):
+        if not isinstance(r, dict) or not r.get("who") or not r.get("why"):
+            errs.append(f"{pid}.ruledOut: each entry is {{who, why, src, url}}; who and why are required")
+        elif not r.get("src"):
+            warns.append(f"{pid}.ruledOut '{r['who'][:40]}': no 'src', so nobody can check why the candidate was rejected")
     if p.get("name") and p.get("status") != "unk" and not p.get("src"):
         warns.append(f"{pid}: no 'src' — every card must state its source (rule 2); the Fonte row will read 'por descobrir'")
 SIB_ST = ("complete", "partial", "none", "unsearched")
@@ -163,7 +168,7 @@ for d in (full_dir, thumb_dir):
         if fn.rsplit(".", 1)[0] not in images:
             os.remove(os.path.join(d, fn))
 
-CARD = ("src", "note", "link", "gradeWhy")          # person fields only the card shows
+CARD = ("src", "note", "link", "gradeWhy", "ruledOut")          # person fields only the card shows
 BRIEF = ("title", "when", "type", "about")          # doc fields every page shows
 pick = lambda o, keys: {k: v for k, v in o.items() if k in keys}
 drop = lambda o, keys: {k: v for k, v in o.items() if k not in keys}
@@ -171,6 +176,8 @@ drop = lambda o, keys: {k: v for k, v in o.items() if k not in keys}
 me = people.get(T.get("root")) or {}
 who = me.get("nick") or me.get("name") or ""
 core = {"title": f"famtri - A História de {who}",
+        # the login page is public: with "privateLogin" its tab does not say whose tree it is
+        "loginTitle": "famtri" if T.get("privateLogin") else f"famtri - A História de {who}",
         **{k: T[k] for k in ("lang", "footer", "root", "focus", "parents", "partners", "siblings", "places",
                              "home", "history", "groups", "stories", "press") if T.get(k)},
         "people": {k: drop(p, CARD) for k, p in people.items()},

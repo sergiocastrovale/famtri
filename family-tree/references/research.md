@@ -419,6 +419,7 @@ Never a source for the tree. They say where to look; the register page decides.
 - **Nicknames and places** (*o Ferreiro*, *da Lomba*) can turn into surnames within a generation. Keep them in the `note`.
 - **The same name for two people at the same time is normal** in a small parish. To join two records you need two things in common, and one must not be the name: parents, spouse, hamlet, trade, a fitting age.
 - **After emigration:** surnames are cut, swapped or translated (João/John, Joaquim/Jack, Pereira/Perry). Search the ship and the birthplace too.
+- Someone who fits by name but is not the person goes in `ruledOut` (`data-format.md`), with the reason, so nobody checks them again.
 
 ## Reading old registers
 Formulas, letters, abbreviations, dates and the reading method: `references/paleography.md`. Read it before the first book.

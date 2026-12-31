@@ -63,6 +63,7 @@ session material (cookies/keys), which must never be committed to git or written
       first and published only with explicit authorization, labelled as deduction/speculation (rule 6).
 - [ ] **Where the output lives:** a local site by default (rule 7). If the owner wants to host it,
       it must be password-protected — never a public upload unless the owner explicitly asks.
+- [ ] **If it is hosted:** the login page is public and its tab shows the first name of the root person. Is that fine, or should it say only "famtri" (`privateLogin`)?
 - [ ] **Will the tree also go to another program or site** (MyHeritage, Geneanet, Gramps…)? The export leaves living people out unless the owner decides otherwise.
 - [ ] **What may be shared:** confirm that no tree data, images or keys ever go to third-party services.
 

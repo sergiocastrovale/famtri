@@ -34,14 +34,14 @@ function login(env: Env): Plugin {
   }
 }
 
-/** every page, the login included, is named after the tree's root person (the data step writes the title) */
+/** every page is named after the tree's root person; the login, which is public, can hide it (the data step writes both titles) */
 function title(): Plugin {
   const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' }
   return {
     name: 'title',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, { path }) {
       const data = JSON.parse(readFileSync(resolve(import.meta.dirname, 'public/data/tree.json'), 'utf8'))
-      const text = String(data.title).replace(/[&<>]/g, (c) => escapes[c]!)
+      const text = String(path.endsWith('login.html') ? data.loginTitle : data.title).replace(/[&<>]/g, (c) => escapes[c]!)
       return html.replace(/<title>.*<\/title>/, () => `<title>${text}</title>`)
     },
   }

@@ -81,6 +81,7 @@ export const strings: Strings = {
   tr_unc: { wk: 'fonte por confirmar', fm: 'dito pela família, por confirmar' },
   sourcesH: 'Ligações às fontes',
   openDb: 'Abrir a página na base de dados',
+  ruledOut: 'Candidatos afastados',
   search: 'Procurar',
   menu: 'Menu',
   searchPh: 'Procurar uma pessoa, documento ou secção…',

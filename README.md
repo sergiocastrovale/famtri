@@ -114,7 +114,7 @@ Explains the sources to your relatives.
 Your family's names, documents and photos are saved in this folder.
 
 - Never put your copy in a **public** place online. If you upload it to GitHub, make it **private**.
-- The website stays on your computer unless you ask to put it online. Online, it needs a password. Its login page shows the first name of the main person.
+- The website stays on your computer unless you ask to put it online. Online, it needs a password. Its login page shows the first name of the main person, unless you ask to hide it.
 - Living people are only searched if you say so. Children are never searched.
 - Passwords are yours: you log in yourself. The assistant never needs them.
 
