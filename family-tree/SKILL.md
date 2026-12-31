@@ -194,6 +194,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    obituary sites/newspapers, notary deeds, cemetery and funeral-home pages, press and public pages —
    routes and the consent protocol in `references/research.md` ("Recent & living people"). Screenshot each hit.
 3. **Parish registers (before ≈1911).** Start at **tombo.pt** for every parish: it lists the books, the archive
+   For anyone who died in the last ten years or so, search the death notices first (`scripts/atesempre.mjs`): one can name both parents, and the owner can say at once
+   whether the address or trade fits. Do it before building a theory from shared surnames and parishes.
    When the municipal archive indexed its military registers, run `scripts/recruits.py` on the tree: birth dates and brothers for every couple at once.
    For someone born after the online births end, go through the parents' civil marriage ("Civil registers online" in `references/research.md`).
    Then look for each dead grandparent in FamilySearch's public tree (`scripts/familysearch_public.mjs`, `references/research.md`), then prove each link.

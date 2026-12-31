@@ -34,6 +34,7 @@ family-tree/
     porgener.py                 search PorGener; list parents for each ancestor where the tree stops
     porgener_import.py          add the ancestors and siblings of the people you matched there
     geneweb_import.py           add all the ancestors and siblings such a base knows
+    atesempre.mjs               search recent death notices (north of Portugal): full names, birth, parents
     margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes

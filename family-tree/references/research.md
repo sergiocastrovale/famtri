@@ -137,8 +137,6 @@ Free routes, best first:
   1970s names everyone who signed, with spouses, heirs and firms. The best source for people born after 1911: search each brother and
   sister by full name and compare the entries, because the catalogue has slips in names. General
   web searches for the same people found almost nothing. Keep out of the tree the sums, debts and mortgages of the living.
-- **Death notices** (`atesempre.pt` and funeral homes in the north): give parents, birthplace and dates. A notice that names a relative with a
-  different spouse is a lead, not a match: ask the owner before adding anything.
   Add `--phrase "<full name>"`: the catalogue matches scattered words, so a plain search buries the real hits.
 - **Other records about people born after 1911, in the same two catalogues** (most have no scan: keep them with `archeevo_capture.py`; the entry is
   the archive's summary, so say that in the document's `plain`):
@@ -155,6 +153,20 @@ Free routes, best first:
 - **A family shop is a source.** Take the address from the licence and search the web for the shop, not the person: its own page and local news about its
   anniversaries give wedding dates, birthplaces and full names of founders already dead. They also name living relatives: leave those out.
   Look up dead brothers and sisters the same way: old business directories in Arquivo.pt's full-text search give name, trade and parish. That is a lead, not proof.
+- **Death notices** (`atesempre.pt` and funeral homes in the north, about 2015 to today): **the first thing to try for a grandparent who died in the last ten years.**
+  They often give the full name, birth date, parish and both parents, which is what the closed birth records would say.
+  `node scripts/atesempre.mjs --name <first name> --place <town where they died> [--grep "<surname>"] --out docs/atesempre`
+  - Search the first name with the town of death, not of birth. The card shows only first and last name, so the full name is found by opening each one.
+  - Match on two facts besides the name (address, trade, birthplace, spouse). Then prove the parents in the registers: the family gives the names by
+    phone and they come out misspelt by a letter or two. If the parents are not in the index as written, try the nearest names.
+  - The site's links drop accented letters ("Inês" becomes `ins`), and some notices are typed without accents: search both spellings.
+  - First run without `--grep` to read the names; then with `--grep "<surname>"` and `--out`, which saves the page (screenshot and text) of each match. Without `--grep` nothing is saved.
+    Attach that page to the person as the source, `prov` until a register confirms it. A notice also names living relatives: leave them out (rule 9). Needs Node 22 or newer and a headless Chromium.
+  - A search counts only when the script ends with "read N of N". It is slow and a time limit cuts it short: run it in the background.
+  - A search returns about 100 notices at most, the newest first. When it says 100 or so, narrow it with the town or a rarer name.
+  - It never gives the spouse. For a relative by marriage, ask the owner for the husband's or wife's surname first.
+  - A notice that names a relative with a different spouse is a lead, not a match: ask the owner before adding anything.
+  - Funeral homes' own sites are often dead or taken over by other content (gambling pages): check what you open.
 - **Military registers in the municipal archive** ("Recenseamento Militar aos 20 Anos", "… para o Recrutamento"): one volume per year with every man of the
   municipality who turned 20, by parish. They normally give the parents' names, so they are the way to find **brothers born after the online births end**.
   Year of the volume = year of birth + 20. They are rarely scanned: look for the archive's fund inventory (a PDF on its site) and ask the archive by e-mail

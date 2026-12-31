@@ -13,6 +13,7 @@ session material (cookies/keys), which must never be committed to git or written
       "the grandparents" may be true of one couple only, and the wrong parish wastes the whole search.
 - [ ] **Which grandparents are alive,** and the approximate year and place of death of those who are not. An unknown date does not
       say it, and it decides whether they may be searched at all (rule 9). Ask it by name; silence is not a "no".
+      For anyone who died since about 2015, ask the town and the last street or trade: a death notice can name both parents.
 - [ ] **Every place each grandparent lived**, in order, and why they moved (work, marriage, war). Births and marriages are often
       registered there, and it shows which side a shared surname comes from.
 - [ ] **Great-grandparents** if known (names, parishes, years).
