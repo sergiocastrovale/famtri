@@ -195,7 +195,7 @@ No images on the record's page does not mean there are none: go up to the book o
     bride and groom in one alphabet by first name, so read it twice, once for each, and keep the entry whose number and date agree.
   - The marriage names all four parents, and its margin gives the number and year of both birth records: go straight to those entries.
   - The index settles a year that cannot be read in a margin note. One marriage takes two images, so image ≈ 2 × record number + 3.
-  - To read a long index fast, use `margin_sheets.py` with the name columns (about `--left .03-.24 --right .52-.73 --per 8`), then open the page of each candidate.
+  - To read a long index fast, use `margin_sheets.py` with the name columns (about `--left .03-.24 --right .52-.73`), then open the page of each candidate.
     An index has slips (a child of the index was a widow of 76 in the record): it never replaces the record.
   - Someone born after about 1922 is too young to be in the online marriages. For their brothers and sisters use death notices and passports, by the parents' names.
 - The ADB has yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),

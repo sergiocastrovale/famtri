@@ -224,8 +224,9 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    machine: open the page before you believe it.
    When an archive does not open, follow "When an archive is blocked" in `references/research.md`; it has the e-mail to send.
    Before you write that someone is not in a book, check that you could read every name in the range: if not, read it again larger, or log it as not settled.
+   Where the margin has only a first name, the parents are in the text: use `--whole`.
    For books of about 1860–1911 without an index, `python3 -I scripts/margin_sheets.py <book> <first> <last> <prefix>` puts the margins
-   side by side: the names of ten images at a glance.
+   side by side: the names of six images at a glance.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
 4. **Scale with agents.** For a book of 200+ images, split image ranges across sub-agents with a shared
    brief: targets (names, places, date windows), the exact crop/notes format, and "report only, I verify".
