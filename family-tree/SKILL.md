@@ -156,17 +156,24 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
     doc's `plain` or a person's `note` is not told.
     - **Worth telling:** margin notes that correct or contradict, a changed name, an odd godparent, a sudden or
       far-off death, wills with a personal clause, foundlings, emigration and return, a rise or fall in fortune, two
-      siblings marrying the same person or on the same day, deaths close together, a repeated name, who could sign.
+      siblings marrying the same person or on the same day, siblings of one family marrying siblings of another, a
+      marriage days after a parent's death, a very late marriage, a nickname, deaths close together, a repeated name,
+      who could sign.
       An ordinary baptism, marriage or death is not a story.
     - **Only the tree's people.** A story tells something about someone in the tree. Anyone else (in-laws of a sibling,
       godparents, debtors, witnesses) is named only when the point is what they did with that person. No side facts
       about outsiders: cut them, even when the record has them.
-    - **Every story has** `rank`, `title`, `text`, `person` and `doc` (plus `quote` when the original words are good, and
+    - **Every story has** `rank`, `title`, `text`, `person` and, when a record was read, `doc` (plus `quote` when the original words are good, and
       `deduction` when any link is inferred). `person` must be someone in the tree: wrap the first mention of that
       person's name in `text` as `[[name]]`: the page turns it into a pill that opens the tree, with that person marked
       and their card open. Never add a separate line just to name them.
     - **Reopen the scan first** (rules 3 and 11), even when the doc already has a summary: summaries simplify. If the
       scan disagrees, fix the doc too. Rules 4, 5, 6 and 8 apply.
+    - **People known only from a database count too.** Most of a large tree is names and dates, and the dates alone can
+      tell something. Read the saved page first, leave out `doc`, and end the text by naming the database and saying
+      that the books are still to be read. Tell only what the dates show, never a cause.
+    - **Ask the owner first** about births outside marriage, illness and crimes: list them in the report, untold. Write
+      the answer in `HANDOFF.md` and apply it to the stories already there; after a no, do not ask again.
     - **One fact, one story.** Read the existing ones first; extend a story instead of telling it twice.
 
 ## Workflow
@@ -222,7 +229,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    then baptisms of their children (grandparents). Watch for the same person under two names, cousin
    marriages (dispensations), and widow remarriages. Stop when books end; note the gap in `note`.
    **Close each round with a story pass:** go through every doc and note added since the last round and ask what in it is
-   worth telling (rule 15). Write in `RESEARCH.md` how many docs were reviewed and how many stories came out.
+   worth telling (rule 15). `python3 -I scripts/story_candidates.py tree.json` lists the docs with no story and the odd
+   dates, names and marriages; each line is a lead to check, not a story. Write in `RESEARCH.md` how many docs were reviewed and how many stories came out.
 7. **Audit, then build.** Run the traceability audit first:
    `python3 -I scripts/audit.py tree.json --images images` — it fails on any named person without `src`,
    any doc key cited in notes/`src`/cards that does not exist in `docs`, any doc without a deep link or

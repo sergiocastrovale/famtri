@@ -24,6 +24,7 @@ family-tree/
     new_project.py              start a project, or save a changed site back into the skill
     build.py                    checks tree.json, writes the site's data and images
     audit.py                    traceability audit (run before every build)
+    story_candidates.py         lists what in the tree may be worth a story (reads only)
     archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
     archeevo_book.py            download a whole Archeevo book
     siblings.py                 for every couple, list children who are not in the tree yet
