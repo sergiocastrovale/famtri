@@ -37,7 +37,7 @@ Researchers rebuilt whole families from the registers of some Minho parishes. Ad
 bases, in **one** database (1.4 million people in Dec 2026), so it follows people from parish to parish. Use it after
 the GHP bases, and first for anyone who came "from outside".
 - Coverage in Dec 2026: all of Fafe (224,000 people), the town of Guimarães and parishes around it (246,000), part of Celorico
-  de Basto (32,000). Almost nothing for Vizela, Vieira do Minho, Lousada, Marco de Canaveses or Santo Tirso. Check with `--coverage`:
+  de Basto (32,000). Almost nothing for Vila Nova de Famalicão (19 people), Vizela, Vieira do Minho, Lousada, Marco de Canaveses or Santo Tirso. Check with `--coverage`:
   a parish with a handful of people has not been read, so finding nobody there means nothing.
 - `--leads tree.json --in 3` takes each ancestor without parents and lists who it could be, with a score and the parents.
   A name alone proves nothing. Accept a match on a full date, or on the spouse plus several children; then open the page.
@@ -85,10 +85,30 @@ the GHP bases, and first for anyone who came "from outside".
   - Long downloads (hundreds of pages) run as a **background process**, not in a foreground shell that
     can die mid-way. Scripts: `digitarq_book.py` (units/ranges), `digitarq_search_index.py` (ranges +
     labelled contact sheets for reading indexes, optional OCR term).
-- **Civil registers online stop around 100 years ago** (in Braga, books after 1924 are not online). The ADB has
-  yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),
+- **Civil registers online stop at different years for births, marriages and deaths.** Seen in Vila Nova de Famalicão (ADB): births to 31 Dec 1921,
+  marriages and deaths to Dec 1924. After that only the name indexes have images, to 1940: number and date, no parents, so a child found there cannot be tied to a
+  family without asking the Conservatória. A register listed on tombo.pt is not always scanned: `HasDigitalRepresentation` in the archive's API says so. Check each municipality: the books are listed under "Conservatória" at the bottom of
+  its tombo.pt page (`tombo.pt/m/<code>`), not on the parish pages.
+  - **Born too late for the online births? Look for the parents' marriage instead**, in the two or three years before the birth. The ten-year index lists
+    bride and groom in one alphabet by first name, so read it twice, once for each, and keep the entry whose number and date agree.
+  - The marriage names all four parents, and its margin gives the number and year of both birth records: go straight to those entries.
+  - The index settles a year that cannot be read in a margin note. One marriage takes two images, so image ≈ 2 × record number + 3.
+  - To read a long index fast, use `margin_sheets.py` with the name columns (about `--left .03-.24 --right .52-.73 --per 8`), then open the page of each candidate.
+    An index has slips (a child of the index was a widow of 76 in the record): it never replaces the record.
+  - Someone born after about 1922 is too young to be in the online marriages. For their brothers and sisters use death notices and passports, by the parents' names.
+- The ADB has yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),
   with ditto marks for repeated surnames. Good for spotting clusters (several children of one surname in a week),
   never proof: list the register numbers so the family can ask the Conservatória for the full records.
+- **Look for a parish's own baptism index** ("Índice de Batismos" among its books on tombo.pt): it gives child, both parents, book and page, so one evening finds all the
+  children of a couple. In the baptisms of 1860-1911 the priest may say which child it is ("o quarto filho"): a gap in the count is a child still to find. Aunts, uncles and
+  older brothers stand as godparents, and the record names the relation.
+- **Foundlings** ("exposto/a", "avós incógnitos" on both sides of one parent):
+  - The marriage usually says it plainly, with the age: look there first, in the parish where the bride lived, not only where the couple settled.
+  - The baptism is in the parish of the wheel (Roda), in the municipal seat, or in the parish where the baby was found. Check on tombo.pt whether those years survive.
+  - The municipal archive keeps the wheel's own books: entries (sometimes with the clothes and note left with the baby), payments to wet nurses, lists of children by year. Look in the
+    inventory under "Expostos", "Roda" and "Amas".
+  - A surname that appears only after the marriage usually came from whoever raised them or from a godparent. A priest with that surname is a sign of protection, not proof of
+    paternity: tell the owner, keep it off the site unless they authorize it (rule 6).
 - **Hospital deaths** are registered in the hospital's parish (Braga: Hospital de São Marcos → S. João do Souto).
 - **Recent deaths:** funeral-home pages and local obituary sites (with photos) — screenshot them.
 - **Notary deeds** (escrituras, partilhas) in district/municipal archives often name all heirs.
@@ -119,6 +139,36 @@ Free routes, best first:
   web searches for the same people found almost nothing. Keep out of the tree the sums, debts and mortgages of the living.
 - **Death notices** (`atesempre.pt` and funeral homes in the north): give parents, birthplace and dates. A notice that names a relative with a
   different spouse is a lead, not a match: ask the owner before adding anything.
+  Add `--phrase "<full name>"`: the catalogue matches scattered words, so a plain search buries the real hits.
+- **Other records about people born after 1911, in the same two catalogues** (most have no scan: keep them with `archeevo_capture.py`; the entry is
+  the archive's summary, so say that in the document's `plain`):
+  - Guimarães (`amap`): civil death records, seen up to 1969, with age, birthplace and both parents. Searching the parents' names finds
+    children who died small and whom the family may not mention: tell the owner before writing a story about them.
+  - Guimarães (`amap`): civil births, seen 1911–1921, include children born elsewhere. The entry gives both parents with trade and birthplace, and
+    the margin notes give the later marriage and death (seen up to 2011). To find someone born after them, look for older brothers and sisters with the same surnames.
+  - Guimarães (`amap`): shop and pavement licences of the 1960s and 1970s, which show a business passing from one owner to the next.
+  - Braga (`adb`): passport files, seen up to 1969, for the whole district. The entry names both parents and the parish; some files are
+    scanned (`archeevo_book.py <id> <dir> --base https://pesquisa.adb.uminho.pt/api`) and give photo, birth date, trade, spouse and destination.
+    Search `<parish> passaporte <surname>` to find brothers and sisters. A mother's surname changes from file to file.
+  - Braga (`adb`): inheritance inventories of the district courts, seen up to 1960 ("Inventário por óbito de"). The entry names only the dead person and
+    who managed the estate. The file lists the heirs, so it is the one to order from the archive when a parent link is missing.
+- **A family shop is a source.** Take the address from the licence and search the web for the shop, not the person: its own page and local news about its
+  anniversaries give wedding dates, birthplaces and full names of founders already dead. They also name living relatives: leave those out.
+  Look up dead brothers and sisters the same way: old business directories in Arquivo.pt's full-text search give name, trade and parish. That is a lead, not proof.
+- **Military registers in the municipal archive** ("Recenseamento Militar aos 20 Anos", "… para o Recrutamento"): one volume per year with every man of the
+  municipality who turned 20, by parish. They normally give the parents' names, so they are the way to find **brothers born after the online births end**.
+  Year of the volume = year of birth + 20. They are rarely scanned: look for the archive's fund inventory (a PDF on its site) and ask the archive by e-mail
+  for the pages of one parish, naming the volume numbers. They do not help with sisters. Vila Nova de Famalicão (Arquivo Municipal Alberto Sampaio,
+  arquivoalbertosampaio.org, Archeevo, `--base amas`; arquivomunicipal@famalicao.pt): 1856 to 1947 almost complete, then 1957 and 1961-1985. The site answers only
+  through a VPN in Portugal, while the Braga archive (ADB) timed out with that same VPN on: do one, then the other. The online catalogue lists less than the inventory
+  (nothing after 1936), so read the inventory too.
+  - **Many entries of the 19th century are indexed name by name**, with birth date, both parents, trade and where the man lived ("Brasil" is common): 7,300 with both parents
+    there, men born 1842-1877. `python3 -I scripts/recruits.py tree.json --base amas --save recruits.json` matches them with every couple of the tree and finds
+    brothers in minutes. No scans: keep each hit with `archeevo_capture.py amas`, and confirm the birth in the parish book.
+- **Local weeklies print the deaths of the week with age, spouse and parish**, which death-notice sites leave out: the way to find someone known only by a first
+  name and a husband. Famalicão: Opinião Pública sells back issues as PDF, 2013 to today, 5 € each (opiniao-publica.pt, "Arquivo Digital"; its free online
+  lists begin in 2026); Cidade Hoje (cidadehoje.sapo.pt/necrologia) can be filtered by name and parish but holds only the last months.
+  Without the date of death this means buying many issues: ask the family for the year first.
 - **FamilySearch collections to open for the north** (free login): Braga parish books 1530–1912
   (`familysearch.org/search/collection/1913410`), Porto parish books 1535–2006 (`/1913408`), Braga priest applications 1596–1911 (`/2125025`:
   each file proves the candidate's parents and grandparents), passport registers and files 1800–1946 (`/1925427`: age,
@@ -145,7 +195,7 @@ Free routes, best first:
 - **Arquivo.pt finds living and recent relatives that a normal web search misses** (old school, club and festival pages, book previews with dedications). Search
   each full name and each rare surname pair in quotes. A matching name and town is a lead, not proof: ask the owner before it goes on a card.
 - **Arquivo.pt limits its page viewer:** several pages at once give "503, too busy", and it lasts. Ask for one page at a time; if refused, stop and look for the
-  live page. News agency stories (Lusa) are repeated by many sites, so search a sentence of the story to find a copy that still opens. Read the page before
+  live page. Open every capture: the "too busy" page saves as a normal screenshot. News agency stories (Lusa) are repeated by many sites, so search a sentence of the story to find a copy that still opens. Read the page before
   naming an institution: a search snippet and a web address are easy to misread.
 - **Public professional/association pages** (LinkedIn, ordens, clubes, empresas, associações, public Facebook
   posts): screenshot, `prov` until the owner confirms. Never log in as anyone; never scrape private content.
@@ -239,6 +289,18 @@ Never a source for the tree. They say where to look; the register page decides.
   so in the `src` («por verificar no original») and list the originals still to check.
 
 ## Reading old registers
+- **Someone born after 1911 with unknown parents:** go to the parish of a brother or a cousin and read the baptisms 20 to 45 years earlier. The margin notes give
+  each boy's later marriage and death: keep those who carry the surname and married a few years before the person was born. That leaves two or three
+  couples to ask the family about. Give them a fact they may remember: the mother's first name, a death year, the parish.
+- When you find a marriage, read the entries before and after it too: in a small parish other ancestors often married the same year.
+- A record about the event itself beats a later one: a daughter's marriage can give her mother's birthplace wrong. Say so in the `plain`.
+- **Margin notes are the bridge over 1911.** Baptisms of about 1880–1911 carry the later marriage (date, parish, entry number, the spouse's parents) and
+  death, seen written as late as the 1970s. A marriage margin gives the numbers of both baptisms ("n.º 23 de 1890"). One baptism can lead straight to
+  the other three records, in another parish too. Read the margin before searching any further book.
+- From the living memory of the family to the books: find a brother or sister who had a passport (it names both parents), then the father's baptism.
+- In the north b and v are swapped (Abílio/Avílio, Vieira/Bieira): search and read both.
+- A woman's surname can come from either parent, or from a grandmother whose first name she shares. Different surnames in two records are not two women:
+  compare the husband, the parish and the children.
 - Formula: "Aos N dias do mez de … nasceo/baptizei … filho legitimo de A e de sua mulher B, neto paterno de …".
 - Women often keep their own surnames and change them across records; men add surnames later.
 - "digo" = the priest correcting himself; "ut supra" = as above; "exposto" = foundling;

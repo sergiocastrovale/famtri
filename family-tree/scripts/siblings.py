@@ -31,7 +31,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from archeevo_search import BASES, search  # noqa: E402
+from archeevo_search import base_url, search  # noqa: E402
 
 SMALL = {"de", "da", "do", "das", "dos", "e", "d", "dona", "o", "a"}
 # Ranks and titles written before a name ("Alferes Manuel José ...").
@@ -105,7 +105,7 @@ def fetch(base, query, pages):
     for page in range(1, pages + 1):
         for attempt in (1, 2, 3):
             try:
-                d = search(BASES[base], query, page=page)
+                d = search(base, query, page=page)
                 break
             except Exception as e:  # network trouble must be visible, never "no siblings"
                 if attempt == 3:
@@ -184,7 +184,7 @@ def child_of(it):
 def main():
     ap = argparse.ArgumentParser(description="Find possible siblings of the people in tree.json")
     ap.add_argument("tree")
-    ap.add_argument("--base", choices=sorted(BASES), default="amap")
+    ap.add_argument("--base", type=base_url, default="amap", help="amap, adb, abm, amdl, auc or an https:// address")
     ap.add_argument("--only", help="person id: search only this person's parents")
     ap.add_argument("--father", help="search this couple instead of the ones in the tree")
     ap.add_argument("--mother")
@@ -249,7 +249,7 @@ def main():
             shown += 1
             new += not known
             print(f"  {'in tree' if known else 'NEW    '} | {who} | b. {born or '?'} | {(it.get('UnitDateInitial') or '')[:10]} | {it.get('CompleteUnitId')}")
-            print(f"            {BASES[a.base].removesuffix('/api')}/descriptions/{it['ID']}")
+            print(f"            {a.base.removesuffix('/api')}/descriptions/{it['ID']}")
         if not shown:
             print(f"  nothing new ({len(items)} matching records, all in the tree)" if items else "  no matching records")
     print(f"\n{new} candidate(s) not in the tree. Read each page image before adding anyone.")

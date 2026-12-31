@@ -9,14 +9,22 @@ session material (cookies/keys), which must never be committed to git or written
 - [ ] **Root person:** full name, birth date and place. Who is the tree about?
 - [ ] **Parents:** full names, birth years/places.
 - [ ] **Grandparents:** full names, approximate years, and above all their **parishes (freguesias)**
-      and municipalities — the parishes are the key that unlocks the archives.
+      and municipalities — the parishes are the key that unlocks the archives. Ask for each grandparent by name: one place given for
+      "the grandparents" may be true of one couple only, and the wrong parish wastes the whole search.
+- [ ] **Which grandparents are alive,** and the approximate year and place of death of those who are not. An unknown date does not
+      say it, and it decides whether they may be searched at all (rule 9). Ask it by name; silence is not a "no".
 - [ ] **Every place each grandparent lived**, in order, and why they moved (work, marriage, war). Births and marriages are often
       registered there, and it shows which side a shared surname comes from.
 - [ ] **Great-grandparents** if known (names, parishes, years).
 - [ ] **Siblings, generation by generation:** the owner's, the parents', the grandparents', the great-grandparents'.
       Names are enough; add birth order, spouses and parish if known. The tree includes the siblings of every person
-      (rule 13), and living or recent ones are rarely online, so this is often the only source.
+      (rule 13), and living or recent ones are rarely online, so this is often the only source. If a name is forgotten, ask for the
+      spouse's surname, the town and any shop or trade: those are enough to find the name in the archive. Ask who is still alive.
+      For someone born after about 1920, ask for the year of death too: births and marriages are closed, and local papers are searched by date.
+- [ ] **Has anyone in the family put a tree online?** Ask the owner to search `ancestors.familysearch.org`, Geneanet and MyHeritage for each dead
+      grandparent. One page can save weeks; it is a lead to check, not proof.
 - [ ] **Photos:** does the owner have a photo library (e.g. self-hosted Immich) or loose scans?
+- [ ] **Who was each person named after, and who were their godparents?** They were often uncles or grandparents, so one name can point to the right family.
 - [ ] **Family stories:** anything the family tells (emigration, occupations, tragedies, curiosities).
 - [ ] **Family-held documents:** certificates, old letters, Bible records, funeral cards, and especially
       **any spreadsheet/notes where a relative transcribed parish books** — these are valuable leads
@@ -56,7 +64,8 @@ session material (cookies/keys), which must never be committed to git or written
 - [ ] **What may be shared:** confirm that no tree data, images or keys ever go to third-party services.
 
 ## 4. Working agreements
-- [ ] Where the project lives (a git repo is recommended; `books/` downloads gitignored, key pages
+- [ ] Where the project lives: a private folder of its own, never inside a shared copy of the skills, whose `.gitignore`
+      lets `tree.json`, `docs/` and `images/` be committed (a private git repo is recommended; `books/` downloads gitignored, key pages
       copied to `docs/`).
 - [ ] How progress is recorded: `RESEARCH.md` (rounds, newest last) + `HANDOFF.md` (state + next steps),
       updated and committed at the end of every round.

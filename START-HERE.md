@@ -26,12 +26,15 @@ family-tree/
     audit.py                    traceability audit (run before every build)
     story_candidates.py         lists what in the tree may be worth a story (reads only)
     archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
+    archeevo_capture.py         keep a catalogue record that has no scan (text + screenshots)
     archeevo_book.py            download a whole Archeevo book
+    recruits.py                 match the tree with indexed military registers: birth dates, parents, brothers
     siblings.py                 for every couple, list children who are not in the tree yet
     geneweb.py                  read parish family databases (GHP, Universidade do Minho)
     porgener.py                 search PorGener; list parents for each ancestor where the tree stops
     porgener_import.py          add the ancestors and siblings of the people you matched there
     geneweb_import.py           add all the ancestors and siblings such a base knows
+    margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
     familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)

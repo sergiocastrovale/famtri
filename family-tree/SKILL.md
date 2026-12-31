@@ -134,6 +134,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
     - **Record the search, not only the finds:** `siblings[<id>] = ["complete|partial|none|unsearched", "what was read"]`
       for every direct person. `complete` needs the parents' whole child-bearing period covered (index, book or
       database). `audit.py` warns when it is missing. The page shows it on the card.
+     - **A remembered "aunt" or "uncle" may be an in-law.** Ask "by blood or by marriage?", and check the margin notes of the known brothers and sisters:
+      they name the spouses. While nobody knows, set `grade` to `unres` and say in the `note` what the possibilities are.
     - **Same name twice:** a child who died young often passed the name on. Two baptisms are two people.
       Keep both, and say which one is the ancestor and why («Dedução: …» if no record says so).
     - **Half-siblings:** give each child its own `[father, mother]`; the page works out "meio-irmão". When only a
@@ -192,6 +194,11 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    obituary sites/newspapers, notary deeds, cemetery and funeral-home pages, press and public pages —
    routes and the consent protocol in `references/research.md` ("Recent & living people"). Screenshot each hit.
 3. **Parish registers (before ≈1911).** Start at **tombo.pt** for every parish: it lists the books, the archive
+   When the municipal archive indexed its military registers, run `scripts/recruits.py` on the tree: birth dates and brothers for every couple at once.
+   For someone born after the online births end, go through the parents' civil marriage ("Civil registers online" in `references/research.md`).
+   Search the municipal and district catalogues for each dead grandparent by full name: `scripts/archeevo_search.py "<name>" --phrase "<name>"`.
+   Keep hits that have no scan with `scripts/archeevo_capture.py`. A shared surname and parish is a lead: ask the owner about the
+   people around it (employer, partner, godparent) before joining anyone, because one answer often settles it.
    that holds each one and its id, and links any family-reconstitution database for that parish
    (`references/research.md`, "tombo.pt first"). Then download
    whole books: `python3 -I scripts/archeevo_book.py <id> <dir>` for Archeevo archives
@@ -206,6 +213,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    give ten generations in minutes. It is a derived source (`prov`); confirm each link on the register page.
    Then run `python3 -I scripts/porgener.py --leads tree.json --in <district code>` (PorGener): for each ancestor where the tree
    stops it lists who they could be and their parents. Repeat it after each round, and check the parish is covered (`--coverage`).
+   For books of about 1860–1911 without an index, `python3 -I scripts/margin_sheets.py <book> <first> <last> <prefix>` puts the margins
+   side by side: the names of ten images at a glance.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
 4. **Scale with agents.** For a book of 200+ images, split image ranges across sub-agents with a shared
    brief: targets (names, places, date windows), the exact crop/notes format, and "report only, I verify".
