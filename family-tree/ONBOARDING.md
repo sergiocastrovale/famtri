@@ -47,6 +47,7 @@ session material (cookies/keys), which must never be committed to git or written
 - [ ] **Paid certificates (certidões):** civil records under ~100 years old need paid certificates
       (registo.justica.gov.pt, ~€10 each). Free routes first; offer paid certificates once, with the
       register numbers ready, and only if the owner wants them. Set a budget expectation.
+- [ ] **Writing to archives:** some books can only be reached by e-mail or through the CRAV request desk. The assistant writes the text, the owner sends it. Is the owner willing?
 - [ ] **In-person routes:** parish offices (secretaria paroquial) issue baptismal certificates to close
       relatives; district archives can fulfil digitisation requests. Ask whether the owner is willing
       to do these.

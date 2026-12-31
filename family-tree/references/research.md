@@ -53,13 +53,115 @@ the GHP bases, and first for anyone who came "from outside".
 - **Derived source**, like GHP: save the page in `docs/PorGener/<id>.html` (`--save`), cite the id, keep the person `prov`. GHP and
   PorGener share their origin, so agreement between them is not a second proof. Only the register page is.
 
+### Every district, Madeira and the Azores
+Checked by us on 31 Dec 2026. **How far we got:** *image* = a page of a register opened; *record* = an index entry; *catalogue* = the archive's
+description; *information* = only a page about the service; *blocked* = did not open. A site that is blocked today may work tomorrow: check again, and
+correct the date here.
+
+- **Start at tombo.pt**, `https://tombo.pt/d/<district>`: names in lower case, without accents, with hyphens (`viana-do-castelo`, `castelo-branco`, `acores`, `madeira`; the
+  islands continue at `/i/<island>`). Its [statistics page](https://tombo.pt/conteudo/estatisticas-dos-arquivos) says how many books each archive has online: the figures below come from it.
+- **On Digitarq** (all but Braga, Coimbra and the islands) search with the code in the table: `GET /api/docs/search?query=<words>&archiveCode=<code>&max=50`. Each result has `filesCount`,
+  the number of images, so you see at once if a book is online. Then `digitarq_book.py <id> <folder>`.
+- **Look in both archives.** Books of the same parish are often split between the district archive and the Torre do Tombo, sometimes for the same years. tombo.pt lists both.
+- The archives' own sites (`*.dglab.gov.pt`) were closed for repairs from Oct 2026. The catalogue, the images and the request desk still worked.
+
+| District | Archive and code | Books online (still to come) | Level | Notes |
+| --- | --- | --- | --- | --- |
+| Aveiro | AD Aveiro `ADAVR` | 22,451 (16) | image | passports 1882–1966, indexed |
+| Beja | AD Beja `ADBJA` | 17,975 (118) | image | 362 more at the Torre do Tombo |
+| Braga | AD Braga, Archeevo `--base adb`; Guimarães also `--base amap` | 16,926 (0) | image | see the GHP bases and PorGener above |
+| Bragança | AD Bragança `ADBGC` | 34,067 (5,295) | image | many books have blank pages at the end; the diocesan archive has 2,107 more |
+| Castelo Branco | AD Castelo Branco `ADCTB` | 18,823 (2) | image | 2,028 older ones at the Torre do Tombo |
+| Coimbra | Arquivo da Universidade, Archeevo `--base auc` | 19,375 (529) | **blocked** | server under repair. Use FamilySearch: parish books 1459–1911, civil registry 1893–1980, wills 1801–1935 and passports 1835–1938 are open there |
+| Évora | AD Évora `ADEVR` | 19,347 (48) | image | |
+| Faro | AD Faro `ADFAR` | 9,659 (493) | image | 1,614 older ones at the Torre do Tombo |
+| Guarda | AD Guarda `ADGRD` | 30,566 (1,960) | image | 2,642 more at the Torre do Tombo |
+| Leiria | AD Leiria `ADLRA` | 18,610 (292) | image | GeneaPT is strong here |
+| Lisboa | Torre do Tombo `ANTT` (not `TT`, which gives an error) | 27,619 (402) | image | references start with `PT/TT` or the old `PT/ADLSB` |
+| Portalegre | AD Portalegre `ADPTG` | 12,200 (7) | image | Elvas is partly on FamilySearch |
+| Porto | AD Porto `ADPRT` | 41,684 (397) | image | GeneaPT is strong here |
+| Santarém | AD Santarém `ADSTR` | 14,293 (85) | image | 4,267 at the Torre do Tombo, half of them not online yet |
+| Setúbal | AD Setúbal `ADSTB` | 9,994 (20) | image | |
+| Viana do Castelo | AD Viana do Castelo `ADVCT` | 8,689 (2,236) | image | |
+| Vila Real | AD Vila Real `ADVRL` | 16,423 (10,312) | image | the biggest gap: check tombo.pt before promising anything. Diocesan records 1575–1992 are on FamilySearch |
+| Viseu | AD Viseu `ADVIS` | 11,010 (40) | image | the north of the district is in the diocesan archive of Lamego: 14,122 books, Archeevo `--base amdl` (image: a book cover) |
+| Madeira | Arquivo e Biblioteca da Madeira, Archeevo `--base abm` | 8,849 (538) | image | the best indexed of all: see below |
+| Azores | regional archives of Ponta Delgada, Angra and Horta | 5,584 (0) | **blocked** | since 23 Dec 2026 `azores.gov.pt` refuses visitors outside Portugal: a VPN to Portugal, or the owner's browser. Passport books are linked at the top of `https://tombo.pt/d/acores` |
+
+**Madeira.** Three doors to the same archive:
+- [Travessa](https://travessa-abm.madeira.gov.pt/pesquisa-avancada?vista=genealogia) (record): baptisms, births and marriages by person, father, mother or spouse. Accents do not matter and old spellings are matched
+  (Thereza finds Teresa). Entries give book and leaf. Births seen up to 1920; passports too.
+- [Marriage index](https://drabl.madeira.gov.pt/pesquisa/casamento/) (information: the form opened, a search by script timed out): every parish 1539–1911 and every registry office 1911–1962. Marriages from 1860 on were not
+  proofread. Use it in a browser.
+- `archeevo_search.py "<words>" --base abm`: passport files name the parents, birth date and destination (Brazil, Demerara and others). Then `archeevo_book.py <id> <folder> --base https://arquivo-abm.madeira.gov.pt/api`.
+  An index entry has no images of its own: open the book it belongs to.
+
+### Sources for the whole country
+All checked on 31 Dec 2026.
+- **GeneaPT** (`https://paroquiais.genea.pt/pt/`, record, free, no account): 2.2 million parish and civil records and 1.3 million passports, linked to the archive. Script:
+  `scripts/geneapt.py`. **Use it early, everywhere outside the GHP parishes.**
+  - Uneven: Madeira 757,000 records, Porto 300,000, Leiria 252,000, Aveiro 170,000; Braga 6,200, Vila Real 2,700, Azores 300. `--coverage` counts them by municipality. Passports are strongest for
+    Porto, Braga, Aveiro, Viseu and Vila Real, and cover Angra and Horta (1766–1940).
+  - A child is indexed by first name: search the first name with the father or mother. Repeat without `--years`, which hides records with no standard date.
+  - Each record has a confidence level, and many were read by a machine. It is an index: `prov` until you read the page. `image_link_level` says if the link opens the page, the book or only the catalogue.
+  - It also offers a connector for assistants, `https://paroquiais.genea.pt/mcp`: the owner can add it. The script does the same without it.
+- **NÓS Portugueses** (`https://nosportugueses.pt/pt/paroquiais`, catalogue): tables of books per parish with years, images and how much is indexed, plus old occupations and surnames. A second opinion when
+  tombo.pt lacks a book. Some functions need an account. A count of records says what was indexed, not what the book holds.
+- **Portal Português de Arquivos** (`https://portal.arquivos.pt/`, blocked: error 502): searches many archives at once. Useful for a rare place name when it works.
+- **Memórias Paroquiais, 1758** (catalogue): the priests' answers about each parish: hamlets, patron saint, church, how many lived there. No names of ordinary people; good for a story and for finding old hamlets.
+  Digitarq, `archiveCode=ANTT`, query `Memórias paroquiais <place>`, dates 1758. References `PT/TT/MPRQ/…`; most have 1 to 5 images.
+- **Army before about 1900: GERMIL** (blocked): the regiments' *livros mestres*, with birthplace, parents and description of each soldier, militias included. The live site refused us. The catalogue pages are kept in Arquivo.pt:
+  `https://arquivo.pt/textsearch?q="<regiment>"&siteSearch=ahmgermil-exercito.defesa.gov.pt`. Find the regiment, then ask the Arquivo Histórico Militar for the book. You need the unit: a soldier is filed there, not under
+  the birthplace.
+- **Navy** (`https://arquivohistorico.marinha.pt/`, catalogue): *livros mestres* of officers, sailors, engineers and doctors, 1725–1990. No images seen: ask the archive with the reference.
+- **Diário da República, 2nd series** (information: the PDF of a 1993 issue opened free): appointments, transfers and pensions of civil servants, teachers, police and soldiers. Old issues are scans, so a text search misses
+  names: get the year first, then use the contents page. Living people: rule 9.
+- **CRAV** (`https://crav.arquivos.pt/`, information): the desk where Digitarq's archives take requests for copies and for books to be read. Needs an account, which the owner makes. Have the full reference ready.
+- **FamilySearch, open for Portugal** (listed by [tombo.pt](https://tombo.pt/conteudo/familysearch)): Braga, Coimbra, Elvas and the diocese of Vila Real, plus some Guarda books held at Coimbra. Images of most other districts are locked at home.
+
+### When an archive is blocked
+First tell apart **"not digitised"** and **"it does not let me in"**. A page that opens can still be empty: look at the image, not at the status. Then go down the list and stop when one works:
+1. **Wait and repeat once.** Busy (429, 503) passes in minutes. Outside Portugal, a refusal (403) or a time-out often means "Portugal only": ask the owner for a VPN.
+2. **The owner's own browser**, for sites that check for a person. Never try to get round a check.
+3. **Another door to the same book:** the current link at tombo.pt, the other archive that has a copy, GeneaPT or an index for the entry.
+4. **Arquivo.pt** for the archive's old pages: `https://arquivo.pt/textsearch?q="<words>"&siteSearch=<archive's address>`. It keeps descriptions and references, rarely images.
+5. **FamilySearch:** the catalogue by place, then the film.
+6. **Another record with the same facts:** the duplicate book, the marriage, a sibling's baptism, the priest's or passport file, the diocesan archive.
+7. **Write to the archive** (below), or have the owner visit: one morning can settle what months of trying do not.
+8. **Log it and move on.** In `RESEARCH.md`: `BLOCKED`, the date, the address, the exact error, and what was being looked for. Take the next question. Never fill the gap with a likely answer,
+   and never cite an image you did not open.
+
+No images on the record's page does not mean there are none: go up to the book or bundle and look there. Write "only on paper" only when the archive says so.
+
+**Asking an archive by e-mail.** One record per message, exact references, numbered questions, no family history. The owner sends it, from their own address. Only dead people are named.
+
+> **Assunto:** Pedido de informação: batismo de 1887, paróquia de [freguesia], [concelho]
+>
+> Exmos. Senhores,
+>
+> Procuro o registo seguinte, que não consegui consultar em linha:
+>
+> - Livro: [título e anos], referência [PT/…], cota [se houver]
+> - Registo: batismo de [nome], cerca de [data], filho de [pai] e de [mãe], do lugar de [lugar]
+> - O que tentei: [endereço], em [data]; resultado: [erro, ou «sem imagens»]
+>
+> Agradecia que me dissessem:
+>
+> 1. O livro existe e pode ser consultado?
+> 2. Está digitalizado, ou prevê-se que venha a estar?
+> 3. Quanto custa uma cópia digital da página deste registo, e como a peço?
+> 4. Se o livro não estiver no vosso arquivo, quem o tem?
+>
+> Com os melhores cumprimentos,
+> [nome]
+
 ### Archives
 - **Parish registers** (batismos, casamentos, óbitos, c. 1550–1911) are in district archives and some
   municipal ones. Many run **Archeevo**: catalogue pages `/descriptions/<id>` (public; `/viewer/descriptions/<id>` asks for a login), API
   `/api/descriptions/<id>` (UnitTitle, dates, Parent) and `/api/descriptions/<id>/digitalobjects`.
   - Arquivo Municipal Alfredo Pimenta (Guimarães): archeevo.amap.pt. Its index names both parents in most baptisms
     from about 1800, and includes some civil births after 1911.
-  - Arquivo Distrital de Braga: pesquisa.adb.uminho.pt. Arquivo Distrital do Porto and the other ADs: digitarq.arquivos.pt (Torre do Tombo network).
+  - Arquivo Distrital de Braga: pesquisa.adb.uminho.pt. Coimbra, Lamego and Madeira also run Archeevo. The other districts: digitarq.arquivos.pt (table above).
   - Some archives block foreign IPs or bots: a VPN to PT, or the user's own browser session, may be needed.
 - **Civil registry (1911+):** conservatórias; records under 100 years need a paid certidão (online at
   registo.justica.gov.pt, about €10 each, needs conservatória + number + year; blocks VPN IPs). Users find this
@@ -72,7 +174,7 @@ the GHP bases, and first for anyone who came "from outside".
   Ask the user to turn the VPN on instead of retrying.
 - **Digitarq (digitarq.arquivos.pt) — API method** (public, no login; base `https://digitarq.arquivos.pt/api`):
   - Search units: `GET /api/docs/search?query=…&archiveCode=ADVRL&max=100&fromIndex=N` — archiveCode
-    **without** the "PT/" prefix; add `&dateInitial=YYYY-01-01&dateFinal=YYYY-12-31` to narrow. Some fonds
+    **without** the "PT/" prefix, and `ANTT` for the Torre do Tombo; add `&dateInitial=YYYY-01-01&dateFinal=YYYY-12-31` to narrow. Some fonds
     (e.g. certain towns' civil registers) are not indexed by town name: locate them by walking the
     archive's unit tree (`GET /api/rdigital/<parentId>` lists children) or via tombo.pt.
   - List a unit's images: `GET /api/rdigital/<unitId>?max=1000` → `results[].id` in page order
@@ -307,6 +409,16 @@ Never a source for the tree. They say where to look; the register page decides.
   (rule 1): a family transcription is a lead, never proof. Record discrepancies in the person's `note`.
 - If the transcription covers books that are not digitised, it may be the only available witness — say
   so in the `src` («por verificar no original») and list the originals still to check.
+
+## Portuguese names
+- **The order of surnames proves nothing.** "Mother's first, father's last" became the habit only in the 20th century. Before that a child could take either parent's surname, a grandparent's, the farm's
+  or a godparent's, and brothers could end up with different ones. Only the words "filho de" prove a parent.
+- **Devotions are not surnames:** da Conceição, de Jesus, do Carmo, dos Anjos, da Luz, do Espírito Santo, dos Santos (which can also be a real surname), da Encarnação, do Rosário. "Maria da Conceição"
+  and "Maria" with an ordinary surname can be one woman. Do not look for a "Conceição family", and do not reject a match over it.
+- **A woman may have no surname at all** ("Maria, mulher de Manuel Gomes"), or a different one in each record. Follow the husband, the hamlet and the children.
+- **Nicknames and places** (*o Ferreiro*, *da Lomba*) can turn into surnames within a generation. Keep them in the `note`.
+- **The same name for two people at the same time is normal** in a small parish. To join two records you need two things in common, and one must not be the name: parents, spouse, hamlet, trade, a fitting age.
+- **After emigration:** surnames are cut, swapped or translated (João/John, Joaquim/Jack, Pereira/Perry). Search the ship and the birthplace too.
 
 ## Reading old registers
 - **Someone born after 1911 with unknown parents:** go to the parish of a brother or a cousin and read the baptisms 20 to 45 years earlier. The margin notes give

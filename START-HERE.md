@@ -38,6 +38,7 @@ family-tree/
     margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
+    geneapt.py                  search GeneaPT: parish records and passports of the whole country (no login)
     familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)
     familysearch_public.mjs     read a dead person's public FamilySearch page and climb to the parents (no login)
     familysearch_public_import.py  add those ancestors and siblings, as unconfirmed

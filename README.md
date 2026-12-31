@@ -119,7 +119,7 @@ Your family's names, documents and photos are saved in this folder.
 
 ## Good to know
 
-- **Built in Portugal.** The research guides cover Portuguese archives, with the most detail for the north (Braga and Porto areas). For other places the method and website work, but the assistant has to find the sources as it goes.
+- **Built in Portugal.** The research guides cover every district, Madeira and the Azores, with the most detail for the north (Braga and Porto areas). For other countries the method and website work, but the assistant has to find the sources as it goes.
 - Research takes many sessions. Some records are not online, and some certificates cost money.
 
 ## More

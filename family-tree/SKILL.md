@@ -216,6 +216,9 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    give ten generations in minutes. It is a derived source (`prov`); confirm each link on the register page.
    Then run `python3 -I scripts/porgener.py --leads tree.json --in <district code>` (PorGener): for each ancestor where the tree
    stops it lists who they could be and their parents. Repeat it after each round, and check the parish is covered (`--coverage`).
+   Search the couple in GeneaPT as well, in any district: `python3 -I scripts/geneapt.py --first <child> --father "<name>" --mother "<name>"`. It is an index, partly read by a
+   machine: open the page before you believe it.
+   When an archive does not open, follow "When an archive is blocked" in `references/research.md`; it has the e-mail to send.
    For books of about 1860–1911 without an index, `python3 -I scripts/margin_sheets.py <book> <first> <last> <prefix>` puts the margins
    side by side: the names of ten images at a glance.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
