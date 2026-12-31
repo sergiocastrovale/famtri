@@ -157,7 +157,7 @@ class Export:
     def is_living(self, pid):
         p = self.people[pid]
         died = str(p.get("died") or "").strip()
-        if died and not re.fullmatch(r"\W*(viv[oa]|living|alive|\?)\W*", died, re.I):
+        if died and not re.search(r"\b(viv[oa]|living|alive)\b|^\W*\?\W*$", died, re.I):
             return False
         limit = self.today.year - OLD
         if years(p.get("born")):

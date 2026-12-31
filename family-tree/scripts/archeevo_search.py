@@ -41,30 +41,45 @@ BASES = {
 CONTEXTS = {}
 
 
-def complete_chain(host):
+def openssl(data, *args):
+    return subprocess.run(["openssl", "x509", *args], input=data, capture_output=True).stdout
+
+
+def complete_chain(host, port):
     """Some archives forget to send the middle certificate, and Python refuses them. Fetch it from the address written in the
-    archive's own certificate: the whole chain is then checked as usual, so nothing is accepted blindly. Needs openssl."""
-    pem = ssl.get_server_certificate((host, 443))
-    text = subprocess.run(["openssl", "x509", "-noout", "-ext", "authorityInfoAccess"], input=pem, capture_output=True, text=True).stdout
-    found = re.search(r"CA Issuers - URI:(http\S+)", text)
+    archive's own certificate. That address comes from a certificate nobody has checked yet, so the download is only a link in
+    the chain, never something to trust by itself: one certificate, not self-signed, and the chain must still end at a root
+    this computer already trusts. Needs openssl."""
+    refused = ssl.SSLCertVerificationError(f"{host}: certificate not trusted")
+    leaf = ssl.get_server_certificate((host, port)).encode()
+    found = re.search(rb"CA Issuers - URI:(http\S+)", openssl(leaf, "-noout", "-ext", "authorityInfoAccess"))
     if not found:
-        raise ssl.SSLCertVerificationError(f"{host}: certificate not trusted")
-    der = urllib.request.urlopen(found[1], timeout=30).read()
+        raise refused
+    data = urllib.request.urlopen(found[1].decode(), timeout=30).read()
+    # openssl reads the first certificate only, so a download cannot bring others along
+    middle = openssl(data, "-inform", "PEM" if data.startswith(b"-----") else "DER")
+    hashes = openssl(middle, "-noout", "-subject_hash", "-issuer_hash").split()
+    if len(hashes) != 2 or hashes[0] == hashes[1]:
+        raise refused
     context = ssl.create_default_context()
-    context.load_verify_locations(cadata=der.decode() if der.startswith(b"-----") else der)
+    context.verify_flags &= ~getattr(ssl, "VERIFY_X509_PARTIAL_CHAIN", 0x80000)   # on by default since Python 3.13
+    context.load_verify_locations(cadata=middle.decode())
     return context
 
 
 def fetch(url, timeout=30):
-    host = urllib.parse.urlsplit(url).hostname
+    parts = urllib.parse.urlsplit(url)
+    server = (parts.hostname, parts.port or 443)
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0 (family-tree-local)"})
     try:
-        return urllib.request.urlopen(req, timeout=timeout, context=CONTEXTS.get(host)).read()
+        return urllib.request.urlopen(req, timeout=timeout, context=CONTEXTS.get(server)).read()
     except urllib.error.URLError as e:
-        if host in CONTEXTS or not isinstance(e.reason, ssl.SSLCertVerificationError):
+        if server in CONTEXTS or not isinstance(e.reason, ssl.SSLCertVerificationError):
             raise
-        CONTEXTS[host] = complete_chain(host)
-        return urllib.request.urlopen(req, timeout=timeout, context=CONTEXTS[host]).read()
+        context = complete_chain(*server)
+        data = urllib.request.urlopen(req, timeout=timeout, context=context).read()
+        CONTEXTS[server] = context
+        return data
 
 
 def base_url(name):

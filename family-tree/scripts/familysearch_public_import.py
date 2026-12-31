@@ -32,8 +32,11 @@ def date(s):
     return {"about ": "c. ", "before ": "antes de "}.get(m[1], "") + d
 
 
+TITLE = re.compile(r"^(.*?)\s*\n?\s*([^\n·]*?)\s*·\s*([A-Z0-9-]+)$", re.S)
+
+
 def person(title):
-    m = re.match(r"^(.*?)\s*\n?\s*([^\n·]*?)\s*·\s*([A-Z0-9-]+)$", title, re.S)
+    m = TITLE.match(title)
     name, years, pid = m[1].strip(), m[2], m[3]
     born, _, died = years.partition("–")
     return pid, name, date(born), date(died)
@@ -63,6 +66,11 @@ def main():
     for f in glob.glob(os.path.join(A.pages, "*.txt")):
         url, rest = open(f, encoding="utf-8").read().split("\n", 1)
         families, end = json.JSONDecoder().raw_decode(rest)
+        for family in families:
+            for role in ("couple", "children"):
+                for t in [t for t in family[role] if not TITLE.match(t)]:
+                    print(f"{os.path.basename(f)}: cannot read {t!r}, skipped")
+                    family[role].remove(t)
         life = re.split(r"Brief Life History of [^\n]*\n", rest[end:])[-1].strip().split("\n")[0]
         pages[os.path.basename(f)[:-4]] = (url, families, life, (re.search(r"\n(Male|Female)\n", rest[end:]) or [0, None])[1])
     ident = lambda pid: match.get(pid) or "fs-" + pid.lower()
