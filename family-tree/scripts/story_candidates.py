@@ -3,6 +3,8 @@
 
     python3 -I story_candidates.py [tree.json]
 
+Stops and asks for a real family when there is no tree or it is the made-up example.
+
 Prints docs with no story, close deaths (couples, siblings, parent and child), marriages near a parent's death,
 late marriages, names given again to a sibling, siblings who married siblings, and notes with unusual words.
 Each line is a lead: read the scan or the database page before telling it (rule 15 of SKILL.md).
@@ -11,6 +13,7 @@ Reads dates written as "7 abr 1793", and marriages from notes ("Casou com X a 7 
 import collections
 import datetime
 import json
+import pathlib
 import re
 import sys
 
@@ -26,8 +29,22 @@ def date(text):
         return None
 
 
+START = ("No family of your own yet. Build one from scratch first: ask the family-tree skill to start a new tree "
+         "(it asks the questions in ONBOARDING.md).")
+
+
+def person_names(tree):
+    return {(p.get("name"), p.get("sur")) for p in tree.get("people", {}).values()}
+
+
 def main():
-    tree = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "tree.json", encoding="utf-8"))
+    path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "tree.json")
+    if not path.is_file():
+        sys.exit(START)
+    tree = json.loads(path.read_text(encoding="utf-8"))
+    example = pathlib.Path(__file__).resolve().parent.parent / "examples" / "tree.json"
+    if not person_names(tree) or (example.is_file() and person_names(tree) <= person_names(json.loads(example.read_text(encoding="utf-8")))):
+        sys.exit(START)
     people, parents, docs = tree["people"], tree.get("parents", {}), tree.get("docs", {})
     stories = tree.get("stories", [])
     told = collections.Counter(s.get("person") for s in stories)
