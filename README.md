@@ -62,3 +62,7 @@ Your family's names, documents and photos are saved in this folder.
 
 - [`START-HERE.md`](START-HERE.md): what is inside
 - [`family-tree/SKILL.md`](family-tree/SKILL.md): the rules the assistant follows
+
+## Licence
+
+[MIT](LICENSE): use it, change it and share it, keeping the copyright notice. No warranty.
