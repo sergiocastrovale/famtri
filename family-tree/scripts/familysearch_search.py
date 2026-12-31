@@ -6,10 +6,10 @@ Environment:
               (e.g. 'fssessionid=...; JSESSIONID=...')
               Never commit or save this value.
 
-Usage (fictional example names — replace with your own targets):
-  python3 -I familysearch_search.py --surname Valente --given Jose --birth-from 1860 --birth-to 1885 --place "Lousa"
-  python3 -I familysearch_search.py --surname "Pires" --given "Maria Rosa" --count 10
-  python3 -I familysearch_search.py --surname "Marques" --given "Manuel" --death-from 1960
+Usage (replace with your own targets):
+  python3 -I familysearch_search.py --surname SURNAME --given NAME --birth-from 1860 --birth-to 1885 --place "PARISH"
+  python3 -I familysearch_search.py --surname "SURNAME" --given "NAME" --count 10
+  python3 -I familysearch_search.py --surname "SURNAME" --given "NAME" --death-from 1960
 
 The script queries the public FamilySearch HR v2 'personas' endpoint that the
 search page itself uses, and prints each match with its record citation URL.

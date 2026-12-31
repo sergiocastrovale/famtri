@@ -46,7 +46,7 @@ Later, you can ask things like:
 
 ## What it looks like
 
-All names, documents and newspapers below are **made up** (the example project). The place names are real, for the map.
+All names, documents and newspapers below are **made up**, only for these screenshots. Your own project starts empty. The place names are real, for the map.
 
 ### Tree
 

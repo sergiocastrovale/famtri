@@ -12,7 +12,7 @@ Usage:
   python3 -I siblings.py tree.json                  # every couple
   python3 -I siblings.py tree.json --only maria     # only the parents of this person id
   python3 -I siblings.py tree.json --base adb
-  python3 -I siblings.py tree.json --father "Jose Teixeira Valente" --mother "Maria Gomes" --years 1815-1845
+  python3 -I siblings.py tree.json --father "First Middle Surname" --mother "Mother Name" --years 1815-1845
   python3 -I siblings.py tree.json --all            # also print the ones already in the tree
 
 Common names drown a search (thousands of records), so it also asks year by year, from 25

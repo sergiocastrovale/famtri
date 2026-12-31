@@ -1,7 +1,7 @@
 # tree.json
 
 One file drives the whole site. `scripts/build.py` validates it and writes the JSON and images the site loads.
-Working example (fictional family, two families joined by a couple): `examples/tree.json` + `examples/images/`.
+`scripts/new_project.py` writes an empty one to fill in.
 
 ```jsonc
 {

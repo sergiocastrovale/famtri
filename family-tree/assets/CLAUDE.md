@@ -16,17 +16,17 @@ Before saying that something is done, go through this list:
    limits, how far to trust it. This includes sources that turned out to be useless, and why.
 4. **Anything done by hand or with a throwaway script that someone would have to repeat** → a script in `scripts/`,
    listed in `START-HERE.md` and named in the workflow step that uses it.
-5. **Data format** → `references/data-format.md`, `scripts/build.py`, `scripts/audit.py` and `examples/tree.json`.
+5. **Data format** → `references/data-format.md`, `scripts/build.py`, `scripts/audit.py`.
 6. **Question the owner had to answer** → `ONBOARDING.md`, so that the next person is asked at the start.
 7. **Occupations** → `profissoes/SKILL.md`.
 
 Then check:
 - `python3 -I <family-tree skill>/scripts/new_project.py --check-site site` reports no differences.
 - No rule contradicts another. Change or remove the old one instead of adding a second.
-- After a change to the site, the build or the scripts: create a project with `new_project.py <empty folder> --example`
+- After a change to the site, the build or the scripts: create a project with `new_project.py <empty folder>`
   from a copy of the skills alone, and build it without warnings.
 
 End the report to the owner with one line: what went into the skills, or "nothing to add to the skills" and why.
 
 **Never in the skills:** names, documents, photos or facts of the real family, passwords, cookies or keys. Those stay in
-`tree.json`, `docs/`, `images/`, `extra/` and `RESEARCH.md`. Examples use the fictional family.
+`tree.json`, `docs/`, `images/`, `extra/` and `RESEARCH.md`. No made-up family either: a new project starts empty and by asking.

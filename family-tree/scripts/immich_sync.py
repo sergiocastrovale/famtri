@@ -5,7 +5,7 @@ Environment:
   IMMICH_URL      e.g. http://127.0.0.1:2283  (default)
   IMMICH_API_KEY  read-only API key (never stored here)
 
-Usage (fictional example names — replace with your own):
+Usage (replace with your own):
   python3 -I immich_sync.py --list
   python3 -I immich_sync.py --map "Ines=p-ines" --map "Duarte=p-duarte" --map "Rui=p-rui"
   python3 -I immich_sync.py --map "Ines=p-ines" --map "Rui=p-rui" --all   # sync every --map given

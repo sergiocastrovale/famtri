@@ -3,7 +3,7 @@
 
     python3 -I story_candidates.py [tree.json]
 
-Stops and asks for a real family when there is no tree or it is the made-up example.
+Stops and asks for a real family when there is no tree, or nobody in it has a name yet.
 
 Prints docs with no story, close deaths (couples, siblings, parent and child), marriages near a parent's death,
 late marriages, names given again to a sibling, siblings who married siblings, and notes with unusual words.
@@ -33,17 +33,12 @@ START = ("No family of your own yet. Build one from scratch first: ask the famil
          "(it asks the questions in ONBOARDING.md).")
 
 
-def person_names(tree):
-    return {(p.get("name"), p.get("sur")) for p in tree.get("people", {}).values()}
-
-
 def main():
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "tree.json")
     if not path.is_file():
         sys.exit(START)
     tree = json.loads(path.read_text(encoding="utf-8"))
-    example = pathlib.Path(__file__).resolve().parent.parent / "examples" / "tree.json"
-    if not person_names(tree) or (example.is_file() and person_names(tree) <= person_names(json.loads(example.read_text(encoding="utf-8")))):
+    if all(p.get("name", "?").strip() in ("", "?") for p in tree.get("people", {}).values()):
         sys.exit(START)
     people, parents, docs = tree["people"], tree.get("parents", {}), tree.get("docs", {})
     stories = tree.get("stories", [])

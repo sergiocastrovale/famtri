@@ -7,11 +7,11 @@ description: Research someone's genealogy in real archives (parish registers, ci
 
 You research a person's ancestry from primary sources and publish it as a static website: the Vue app in the
 project's `site/` folder, fed by `scripts/build.py`. The site's full source ships with the skill, in `assets/site`. The site is data-driven: everything lives in one
-`tree.json` (format: `references/data-format.md`; working example with two joined families: `examples/`).
+`tree.json` (format: `references/data-format.md`).
 The app already has every page (tree, stories, documents, press, timeline, places, open pedigree, list), a person
 switcher, search and a **Direct / Extended** switch, in `pt-PT` and `en`: fill the data, don't rebuild the site.
 
-**Start a project** with `python3 -I scripts/new_project.py <folder>` (`--example` for the fictional family): it copies the
+**Start a project** with `python3 -I scripts/new_project.py <folder>`: it copies the
 site, creates the folders, an empty `tree.json`, `RESEARCH.md` and `HANDOFF.md`. Never write the site again from scratch.
 **When you change a project's site**, save it back with `new_project.py --save-site site`; the build warns while the two
 differ. Change a rule here in the same step as the behaviour it describes: this skill must be enough to rebuild everything.
@@ -258,7 +258,7 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
   `abr 1982 (dia 3?)`, `196?`, `antes de 28 jun 1723`, `c. 1850`.
 - **Places:** `Parish, Municipality`, the same text as in `places`.
 - **Keys:** people have short readable ids; people imported from a database carry its prefix (`sg-`). Documents:
-  `doc-b1843` (`b` baptism, `c` marriage, `o` death, `x` other, plus the year and a name when needed) or
+  `doc-b1900` (`b` baptism, `c` marriage, `o` death, `x` other, plus the year and a name when needed) or
   `doc-r<archive record id>`. An id never changes once published.
 - **Read but not transcribed in full:** end the `plain` with `<em>Resumo da leitura; transcrição completa por fazer.</em>`.
 - **Image size:** double-page scans of long registers use `"px": 1300, "q": 60`; the default is for single pages.

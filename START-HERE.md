@@ -9,7 +9,7 @@ the siblings. A companion skill,
 `profissoes`, documents what each person **did for a living**, with the same sourcing rules.
 
 **This package contains no private data and no keys.** All names, documents and images in
-`examples/` are fictional. You provide your own family information, logins and keys (see below).
+You provide your own family information, logins and keys (see below).
 
 ## Contents
 
@@ -37,7 +37,6 @@ family-tree/
     familysearch_search.py      FamilySearch indexed-record search (needs your session cookie)
     immich_sync.py              pull portraits from your own Immich (needs your API key)
   references/           data format, research routes & archive APIs, fan spec, photo methods
-  examples/             a complete fictional family (tree.json + images) to learn from
 profissoes/
   SKILL.md              companion skill: document each person's occupation, sourced
   references/sources.md where occupations appear, by source type (generic)
@@ -56,15 +55,7 @@ profissoes/
    URL + read-only API key — you log in yourself, the agent never sees your passwords); and your
    **consent decisions** (may living people be researched online, at what detail level, how sensitive
    findings are approved). Keys go in environment variables, never in files that get committed.
-3. **Try the example first:**
-   ```bash
-   python3 -I family-tree/scripts/new_project.py /tmp/example --example
-   cd /tmp/example/site && cp .env.example .env    # choose a user, a password and a secret in .env
-   npm install && npm run dev
-   ```
-   Open the address it prints — that is the shape of your future site. Try the
-   **Direta / Alargada** switch at the top.
-4. **Start your own tree:** the agent runs `new_project.py <folder>` and fills in your `tree.json` (format: `references/data-format.md`),
+3. **Start your own tree:** the agent asks the questions in `ONBOARDING.md`, runs `new_project.py <folder>` and fills in your `tree.json` (format: `references/data-format.md`),
    beginning with what your family knows (marked `family`), then researches archive by archive.
    Every claim needs a saved document image; every round ends with a clean audit, a zero-warning
    build and a browser check. Once people exist, the `profissoes` skill can document their

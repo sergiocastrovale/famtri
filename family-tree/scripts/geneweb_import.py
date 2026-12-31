@@ -10,7 +10,7 @@ Then:
 
 It starts at everyone linked to that base, climbs through the parents to the end of the base, and takes
 the children of every ancestor (full and half-siblings). Without --write it only prints what it would add.
-  --prefix     start of the new ids: sg-maria-valente, or sg-1234-56 for someone without a surname
+  --prefix     start of the new ids: sg-name-surname, or sg-1234-56 for someone without a surname
   --pages      each page is saved there as <id>.html before it is used (rule 11); a saved page is never fetched again
   --offline    only use pages already saved
   --max N      stop climbing after N generations (default 30)

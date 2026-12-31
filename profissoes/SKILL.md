@@ -94,12 +94,12 @@ Resumo:
 
 ### 4. Pesquisa no catálogo (sem imagem)
 ```bash
-# AMAP (Guimarães) — exemplo com nomes fictícios
-python3 -I family-tree/scripts/archeevo_search.py "José Teixeira Valente" --base amap --pages 3
+# AMAP (Guimarães)
+python3 -I family-tree/scripts/archeevo_search.py "Nome Apelido" --base amap --pages 3
 # ADB (Braga / Famalicão)
-python3 -I family-tree/scripts/archeevo_search.py "Gomes Lousã" --base adb --pages 2
+python3 -I family-tree/scripts/archeevo_search.py "Apelido Freguesia" --base adb --pages 2
 ```
-Pesquisar **variantes**: com/sem acentos, `Valente`/`Valentes`, `Freytas`/`Freitas`,
+Pesquisar **variantes**: com/sem acentos, `Nunes`/`Nunez`, `Freytas`/`Freitas`,
 `Silva`/`da Silva`, `Santos`/`dos Santos`, e combinações com termos de ofício:
 `empregado industrial`, `empregado comercial`, `operário`, `jornaleiro`, `lavrador`,
 `vendeiro`, `negociante`, `proprietário`, `dona de casa`, `doméstica`, `tecelão`, `pedreiro`,
@@ -137,18 +137,18 @@ Para cada evidência nova:
 7. Se a profissão for só inferida, usar `status: "prov"` e escrever `Dedução: ...` no `note` ou
    `plain`; nunca `ok`.
 
-Exemplo de entrada (fictício):
+Exemplo de entrada (formato):
 ```json
 {
-  "title": "Batismo de Maria (1908) — profissão do pai",
-  "when": "22 de fevereiro de 1908",
+  "title": "Batismo de NOME (ano) — profissão do pai",
+  "when": "data do ato",
   "type": "b",
-  "ref": "Arquivo de Exemplo · Paróquia da Lousã · Batismos 1908, fl. 57, n.º 16 (fictício)",
+  "ref": "Arquivo · Paróquia · Livro, fólio, n.º",
   "url": "",
   "lines": [
-    "… filha legitima de [[José Valente|pai]], empregado industrial, …"
+    "… filha legitima de [[NOME DO PAI|pai]], empregado industrial, …"
   ],
-  "plain": "O assento diz que José Valente era <strong>empregado industrial</strong> em 1908."
+  "plain": "O assento diz que NOME DO PAI era <strong>empregado industrial</strong> no ano do ato."
 }
 ```
 

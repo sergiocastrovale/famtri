@@ -64,6 +64,6 @@ session material (cookies/keys), which must never be committed to git or written
       cards spot-checked in a browser, RESEARCH.md/HANDOFF.md updated.
 
 ## 5. First deliverable
-Agree on a small first win: build the page from `examples/tree.json` with the owner's own root person
-and grandparents filled in (all marked `family` until documents arrive), so the owner sees the shape of
+Agree on a small first win: start an empty project (`scripts/new_project.py`), fill in the owner as root person, the parents
+and grandparents from the answers above (all marked `family` until documents arrive), so the owner sees the shape of
 the final product before any archive work begins.

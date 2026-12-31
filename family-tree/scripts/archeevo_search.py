@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Search Archeevo archival catalogues (AMAP Guimarães / ADB Braga / ...).
 
-Usage (fictional example names — replace with your own targets):
-  python3 -I archeevo_search.py "Jose Teixeira Valente"
-  python3 -I archeevo_search.py "Teixeira Valente" --base adb --pages 2
-  python3 -I archeevo_search.py "Valente Lousa" --json out.json
+Usage (replace with your own targets):
+  python3 -I archeevo_search.py "First Middle Surname"
+  python3 -I archeevo_search.py "Middle Surname" --base adb --pages 2
+  python3 -I archeevo_search.py "Surname Parish" --json out.json
 
 Bases:
   amap -> https://archeevo.amap.pt/api   (Arquivo Municipal Alfredo Pimenta, Guimarães)

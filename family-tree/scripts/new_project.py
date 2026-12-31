@@ -2,7 +2,6 @@
 """Start a family project from this skill, or save the project's website back into the skill.
 
   python3 -I new_project.py <folder>              create the project: website, folders, empty tree.json, logs, CLAUDE.md
-  python3 -I new_project.py <folder> --example    the same, with the fictional family instead of an empty tree
   python3 -I new_project.py --save-site <site>    copy a project's site/ into assets/site (after changing the site)
   python3 -I new_project.py --check-site <site>   list the files that differ; exits 1 when there are any
 
@@ -76,7 +75,7 @@ def save(site):
     print(f"{len(changed)} files saved to {SITE}")
 
 
-def create(root, example):
+def create(root):
     site = os.path.join(root, "site")
     if os.path.exists(site):
         sys.exit(f"{site} already exists")
@@ -94,9 +93,6 @@ def create(root, example):
         path = os.path.join(root, name)
         if not os.path.exists(path):
             open(path, "w", encoding="utf-8").write(content)
-    if example:
-        shutil.copytree(os.path.join(SKILL, "examples", "images"), os.path.join(root, "images"), dirs_exist_ok=True)
-        new("tree.json", open(os.path.join(SKILL, "examples", "tree.json"), encoding="utf-8").read())
     new("tree.json", json.dumps(TREE, ensure_ascii=False, indent=1) + "\n")
     new(".gitignore", IGNORE)
     new("CLAUDE.md", open(os.path.join(SKILL, "assets", "CLAUDE.md"), encoding="utf-8").read())
@@ -114,6 +110,6 @@ if __name__ == "__main__":
         print("\n".join(diff) or "the site and the skill's copy are the same")
         sys.exit(1 if diff else 0)
     elif args and not args[0].startswith("-"):
-        create(args[0], "--example" in args)
+        create(args[0])
     else:
         sys.exit(__doc__)
