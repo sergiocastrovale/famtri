@@ -7,6 +7,8 @@ For books of about 1860-1911, where the priest wrote the child's (or couple's) n
 Pages are the NNN.jpg files of archeevo_book.py, two book pages per image. Look at one page first and set --left and --right
 to where its margins are (fractions of the width). Each strip is labelled with its image number and L or R.
 A sheet only says where to look: open the full page before you claim anything, and log the range read. Needs Pillow.
+"Not in this book" counts only if every name on the sheet could be read: use --per 7 or less when the ink is faint, and widen
+--left and --right until whole names show. A sheet too small to read has already hidden a baptism that was there.
 """
 import argparse
 import os
