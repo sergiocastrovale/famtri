@@ -197,10 +197,16 @@ No images on the record's page does not mean there are none: go up to the book o
   - The index settles a year that cannot be read in a margin note. One marriage takes two images, so image ≈ 2 × record number + 3.
   - To read a long index fast, use `margin_sheets.py` with the name columns (about `--left .03-.24 --right .52-.73`), then open the page of each candidate.
     An index has slips (a child of the index was a widow of 76 in the record): it never replaces the record.
+  - **A ten-year index with torn pages usually has yearly ones beside it** ("Índice de nascimentos 1913"): same names, often whole. Look for them before giving up.
+  - Parish books end in March 1911 and the family does not: when the parents were still young, go on in the civil births.
+  - The civil birth says where each parent lived, so it shows a father who had emigrated. Then look for his passport in the district catalogue, by name and parish.
+  - It may name a grandfather whom the baptisms call unknown. Whoever declared the birth said so, and may have been wrong: tell the owner, do not add him on that alone (rule 6).
   - Someone born after about 1922 is too young to be in the online marriages. For their brothers and sisters use death notices and passports, by the parents' names.
 - The ADB has yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),
   with ditto marks for repeated surnames. Good for spotting clusters (several children of one surname in a week),
   never proof: list the register numbers so the family can ask the Conservatória for the full records.
+- **Read the later margin notes of other families in the same parish too.** The note of a marriage names the spouse and the spouse's parents, so a brother or sister missing from
+  the book turns up in the margin of the person they married.
 - **Look for a parish's own baptism index** ("Índice de Batismos" among its books on tombo.pt): it gives child, both parents, book and page, so one evening finds all the
   children of a couple. In the baptisms of 1860-1911 the priest may say which child it is ("o quarto filho"): a gap in the count is a child still to find. Aunts, uncles and
   older brothers stand as godparents, and the record names the relation.
