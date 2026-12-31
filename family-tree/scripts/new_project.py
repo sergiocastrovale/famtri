@@ -20,7 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 SITE = os.path.join(SKILL, "assets", "site")
 SKIP_DIRS = {"node_modules", "dist", ".vercel", "__pycache__", os.path.join("public", "data"), os.path.join("public", "img")}
-DATA = re.compile(r"python3 \S*scripts/build\.py")
+DATA = re.compile(r"python3? \S*scripts/build\.py")
+PYTHON = "python" if os.name == "nt" else "python3"   # on Windows, python3 can be a shortcut to the shop
 IGNORE = """__pycache__/
 *:Zone.Identifier
 .env*
@@ -86,7 +87,7 @@ def create(root):
         shutil.copyfile(os.path.join(SITE, n), os.path.join(site, n))
     p = os.path.join(site, "package.json")
     build = os.path.relpath(os.path.join(HERE, "build.py"), os.path.realpath(site)).replace(os.sep, "/")
-    text = DATA.sub(lambda m: f"python3 {build}", open(p, encoding="utf-8").read())
+    text = DATA.sub(lambda m: f"{PYTHON} {build}", open(p, encoding="utf-8").read())
     open(p, "w", encoding="utf-8").write(text)
     for d in ("docs", "images", "books", "extra/docs", "extra/images"):
         os.makedirs(os.path.join(root, d), exist_ok=True)

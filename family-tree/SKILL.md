@@ -302,6 +302,13 @@ When the owner wants the tree in MyHeritage, Ancestry, Geneanet or Gramps, or as
 - Write it next to `tree.json`, never in `site/`. It is not in git: it can be made again at any time. Photos and scans do not go with it.
 - `tree.json` stays the original. Changes made in the other program do not come back.
 
+## Checking the skills themselves
+- After a change to the site, the build or a script: `python3 scripts/check_skills.py`. It makes an empty project from a clean copy, audits it, exports it and
+  builds it, and any warning is a failure. In the public repo GitHub runs it on every push, on Linux and Windows.
+- `python3 -I scripts/check_links.py` finds dead links in the guides (weekly on GitHub).
+- **Improvements made in a private family project** go to the public repo only with `python3 -I scripts/take_from_project.py <project> <public repo>`, which stops
+  if it finds a name, id, document or address of the family. It cannot recognise everything: read the diff too.
+
 ## What makes it good
 Built into the site (keep them working when you change it):
 - Every page is titled `famtri - A História de <name>`, after the root person, so the tab says whose story it is. It is made by the build, never typed in `tree.json`. The login has the same

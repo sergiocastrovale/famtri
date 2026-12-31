@@ -44,6 +44,10 @@ family-tree/
     familysearch_public_import.py  add those ancestors and siblings, as unconfirmed
     immich_sync.py              pull portraits from your own Immich (needs your API key)
     gedcom.py                   export the tree for other programs (GEDCOM), without living people
+    check_skills.py             prove that the skills work on their own (new project, audit, build)
+    check_links.py              find dead links in the guides
+    take_from_project.py        copy improvements from a private project to the public repo, stopping at private data
+    fix_windows_links.py        make Claude Code find the skills on Windows (run once)
   references/           data format, research routes & archive APIs for every district, old handwriting, fan spec, photo methods
 profissoes/
   SKILL.md              companion skill: document each person's occupation, sourced
@@ -63,6 +67,7 @@ profissoes/
    URL + read-only API key — you log in yourself, the agent never sees your passwords); and your
    **consent decisions** (may living people be researched online, at what detail level, how sensitive
    findings are approved). Keys go in environment variables, never in files that get committed.
+   On Windows, in a copy made with `git clone`, run `python family-tree/scripts/fix_windows_links.py` once.
 3. **Start your own tree:** the agent asks the questions in `ONBOARDING.md`, runs `new_project.py <folder>` and fills in your `tree.json` (format: `references/data-format.md`),
    beginning with what your family knows (marked `family`), then researches archive by archive.
    Every claim needs a saved document image; every round ends with a clean audit, a zero-warning

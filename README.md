@@ -29,6 +29,20 @@ You talk to an AI coding assistant. It asks what your family knows, looks for th
 
 It will ask you questions first. Answer what you can.
 
+**On Windows,** run this once before step 2. Without it Claude Code may not find the skills:
+
+```bash
+python family-tree/scripts/fix_windows_links.py
+```
+
+### Without Claude Code
+
+Use any AI coding assistant that can read files and run commands on your computer. Open it in the folder from step 1 and send this one message:
+
+> Read START-HERE.md, family-tree/SKILL.md and family-tree/ONBOARDING.md in this folder and follow them. Start my family tree here. First ask me the questions in ONBOARDING.md, a few at a time, in my language, and do not search for anyone before I answer. Check that Node.js and Python with Pillow are installed, and tell me how to install what is missing.
+
+A chat that cannot open files or run commands can help with the questions and with reading a page, but it cannot build the website.
+
 **The most useful thing you can tell it:** where your grandparents were born (the parish or village). That is what opens the archives.
 
 Later, you can ask things like:

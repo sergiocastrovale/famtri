@@ -23,8 +23,8 @@ Before saying that something is done, go through this list:
 Then check:
 - `python3 -I <family-tree skill>/scripts/new_project.py --check-site site` reports no differences.
 - No rule contradicts another. Change or remove the old one instead of adding a second.
-- After a change to the site, the build or the scripts: create a project with `new_project.py <empty folder>`
-  from a copy of the skills alone, and build it without warnings.
+- After a change to the site, the build or the scripts: `python3 <family-tree skill>/scripts/check_skills.py` passes. It creates
+  an empty project from a copy of the skills alone, audits it and builds it, and any warning is a failure.
 
 End the report to the owner with one line: what went into the skills, or "nothing to add to the skills" and why.
 
