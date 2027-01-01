@@ -109,6 +109,19 @@ export interface Strings {
   pageK: string
   filesK: string
   fullPage: string
+  seeEntry: string
+  imageN(number: number): string
+  /** opens the handwriting of a transcription line */
+  seeHand(line: number): string
+  seeHandTip: string
+  /** a word that could not be read for certain */
+  doubt: {
+    open: string
+    reading: string
+    other: string
+    sure: string
+    levels: Record<'high' | 'medium' | 'low', string>
+  }
   prNone(name: string): string
   clip: string
   allYears: string

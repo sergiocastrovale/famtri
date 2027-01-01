@@ -9,18 +9,63 @@ import { relation } from '../lib/relations'
 import { parseMarks } from '../lib/text'
 import { focus } from '../stores/focus'
 import { closeDoc, openDoc, openPerson, searchOpen, viewerKeys } from '../stores/overlays'
-import MarkedText from './MarkedText.vue'
+import type { Box } from '../types'
 import ScanImage from './ScanImage.vue'
+import TextLine from './TextLine.vue'
 
 const props = defineProps<{ docKey: string }>()
 
 const details = useDocDetails()
 const doc = computed(() => ({ ...docs[props.docKey], ...details.value?.[props.docKey] }))
+const marks = computed(() => doc.value.marks)
+/** the images of the document: first the pages the entry is on, in reading order */
 const pages = computed(() => {
-  const all = [props.docKey, ...(doc.value.imgs ?? []).filter((key) => key !== props.docKey)]
+  const entry = (marks.value?.entry ?? []).map(([key]) => key)
+  const all = [...new Set([...entry, props.docKey, ...(doc.value.imgs ?? [])])].filter(hasImage)
   // nothing to show: say so once
-  return all.some(hasImage) ? all : [props.docKey]
+  return all.length ? all : [props.docKey]
 })
+const chosen = ref<string | null>(null)
+const page = computed(() => (chosen.value && pages.value.includes(chosen.value) ? chosen.value : pages.value[0]))
+
+/** the transcription lines and margin notes, with where they are on the scan */
+type Field = 'lines' | 'margin'
+const textOf = (field: Field) =>
+  (doc.value[field] ?? []).map((line, i) => ({
+    id: `${field}.${i}`,
+    line,
+    boxes: marks.value?.[field]?.[i] ?? [],
+    doubts: (marks.value?.doubts ?? []).filter(({ at }) => at[0] === field && at[1] === i),
+  }))
+const body = computed(() => textOf('lines'))
+const margin = computed(() => textOf('margin'))
+const located = computed(() => [...body.value, ...margin.value].filter((line) => line.boxes.length))
+
+/** the open line, and which [?] of it */
+const open = ref<{ id: string; doubt: number | null } | null>(null)
+const lit = computed<Box[]>(() => {
+  const line = [...body.value, ...margin.value].find(({ id }) => id === open.value?.id)
+  const doubt = line?.doubts.find(({ at }) => at[2] === open.value?.doubt)
+  return doubt?.boxes?.length ? doubt.boxes : (line?.boxes ?? [])
+})
+const here = (boxes?: Box[]) => (boxes ?? []).filter(([key]) => key === page.value)
+const litHere = computed(() => here(lit.value))
+const entryHere = computed(() => here(marks.value?.entry))
+const linesHere = computed(() =>
+  located.value.map(({ id, boxes }) => ({ id, boxes: here(boxes) })).filter(({ boxes }) => boxes.length),
+)
+/** open a line, or one of its doubts; again closes it */
+function toggle(id: string, doubt: number | null = null) {
+  const same = open.value?.id === id && open.value.doubt === doubt
+  open.value = same ? null : { id, doubt }
+  if (!same && lit.value.length) chosen.value = lit.value[0][0]
+}
+/** a line clicked on the scan: the text follows, the page stays */
+async function pick(id: string) {
+  open.value = { id, doubt: null }
+  await nextTick()
+  textPanel.value?.querySelector('li.open')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+}
 const position = computed(() => viewerKeys.value.indexOf(props.docKey))
 
 /** the names tagged in the transcription, each once */
@@ -46,11 +91,15 @@ watch(
   () => {
     compared.value = null
     highlight.value = null
+    chosen.value = null
+    open.value = null
     textPanel.value?.scrollTo(0, 0)
   },
 )
 async function showName(name: string) {
   highlight.value = name.slice(0, 12)
+  const line = located.value.find((item) => item.line.includes(`[[${name}|`))
+  if (line && open.value?.id !== line.id) toggle(line.id)
   await nextTick()
   textPanel.value?.querySelector('mark.hl')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
 }
@@ -77,14 +126,30 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
       <div class="cap">
         {{ docs[compared].title }}<button type="button" @click="compared = null">{{ t.closeCmp }}</button>
       </div>
-      <ScanImage :image-key="docKey" />
-      <ScanImage :image-key="compared" />
+      <ScanImage :key="page" :image-key="page" :alt="doc.title" :entry="entryHere" :lit="litHere" />
+      <ScanImage :key="compared" :image-key="compared" :alt="docs[compared].title" />
     </div>
     <div v-else class="dv-img">
-      <template v-for="(key, i) in pages" :key="key">
-        <ScanImage :image-key="key" :alt="i ? '' : doc.title" :class="{ 'dv-extra': i }" />
-        <div v-if="!i && pages.length > 1" class="dv-cap">{{ t.fullPage }}</div>
-      </template>
+      <div v-if="pages.length > 1" class="dv-pages">
+        <button
+          v-for="(key, i) in pages"
+          :key="key"
+          type="button"
+          :aria-pressed="key === page"
+          @click="chosen = key"
+        >
+          {{ t.imageN(i + 1) }}
+        </button>
+      </div>
+      <ScanImage
+        :key="page"
+        :image-key="page"
+        :alt="doc.title"
+        :entry="entryHere"
+        :lines="linesHere"
+        :lit="litHere"
+        @pick="pick"
+      />
     </div>
 
     <div ref="textPanel" class="dv-tx">
@@ -99,17 +164,36 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         <div v-if="doc.plain" class="pl" v-html="doc.plain" />
         <template v-if="doc.lines?.length">
           <div class="w">{{ t.transcription }}</div>
-          <ol>
-            <li v-for="(line, i) in doc.lines" :key="i">
-              <MarkedText :line="line" :highlight="highlight" />
-            </li>
+          <p v-if="located.length" class="tip">{{ t.seeHandTip }}</p>
+          <ol class="tl">
+            <TextLine
+              v-for="(item, i) in body"
+              :key="item.id"
+              v-bind="item"
+              :number="i + 1"
+              :highlight="highlight"
+              :open="open?.id === item.id"
+              :doubt="open?.id === item.id ? open.doubt : null"
+              @toggle="toggle(item.id)"
+              @doubt="toggle(item.id, $event)"
+            />
           </ol>
         </template>
-        <div v-if="doc.margin?.length" class="mg">
-          <b>{{ t.margin }}:</b>
-          <template v-for="(line, i) in doc.margin" :key="i">
-            {{ i ? ' · ' : ' ' }}<MarkedText :line="line" :highlight="highlight" />
-          </template>
+        <div v-if="margin.length" class="mg">
+          <b>{{ t.margin }}</b>
+          <ol class="tl">
+            <TextLine
+              v-for="(item, i) in margin"
+              :key="item.id"
+              v-bind="item"
+              :number="i + 1"
+              :highlight="highlight"
+              :open="open?.id === item.id"
+              :doubt="open?.id === item.id ? open.doubt : null"
+              @toggle="toggle(item.id)"
+              @doubt="toggle(item.id, $event)"
+            />
+          </ol>
         </div>
         <div class="ref">
           {{ t.ref }}: {{ doc.ref }}

@@ -337,6 +337,9 @@ Built into the site (keep them working when you change it):
 - **Candidates ruled out** (`ruledOut`) are listed on the card, struck through, with the reason and the source.
 - **Document gallery:** every crop on one wall (filter by type, search); the viewer has prev/next, "who appears"
   chips that highlight the line, the tree people named in it, and side-by-side comparison with related documents.
+- **The handwriting behind each line** (documents with `marks`): the viewer opens on the first page of the entry and dims the rest. Click a line, or its place on the
+  scan: the page moves there and the handwriting appears enlarged under the text. A `[?]` opens the word with the readings and how sure we are. The image
+  comes before the readings, so that the reader looks first. Scans move with drag, wheel, pinch and double-click; a document with several images has a button for each.
 - **Places:** click a parish to list its people and their documents; a year slider shows the family spreading.
   Places need `lat`/`lon`; the background is a real map (Leaflet), so this page needs the internet.
 - **Tree:** ancestors upwards, one colour and one bar label per generation (click it to go there); drag, wheel, pinch, and a
