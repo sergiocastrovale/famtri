@@ -18,6 +18,7 @@ session material (cookies/keys), which must never be committed to git or written
       registered there, and it shows which side a shared surname comes from.
 - [ ] **Great-grandparents** if known (names, parishes, years).
 - [ ] **Siblings, generation by generation:** the owner's, the parents', the grandparents', the great-grandparents'.
+      Ask the oldest relative too, even for half-remembered names: who emigrated and where, and who has died (only the dead are searched online). For a pet name, ask what it was short for and on which side. For each one: older or younger than the ancestor, married or not, where they lived and about when they died. Ask too whether cousins should be included, and whether their other parent is a person in the tree or only a note.
       Names are enough; add birth order, spouses and parish if known. The tree includes the siblings of every person
       (rule 13), and living or recent ones are rarely online, so this is often the only source. If a name is forgotten, ask for the
       spouse's surname, the town and any shop or trade: those are enough to find the name in the archive. Ask who is still alive.
@@ -73,6 +74,7 @@ session material (cookies/keys), which must never be committed to git or written
       copied to `docs/`).
 - [ ] How progress is recorded: `RESEARCH.md` (rounds, newest last) + `HANDOFF.md` (state + next steps),
       updated and committed at the end of every round.
+- [ ] **Who answers the open questions?** The page "Por resolver" of the local site asks them one at a time. Agree who sits down with it, and how often.
 - [ ] Definition of done for each round: audit clean (`scripts/audit.py`), build with zero warnings,
       cards spot-checked in a browser, RESEARCH.md/HANDOFF.md updated.
 

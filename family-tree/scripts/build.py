@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check tree.json and write the data and images the website (site/) loads.
 
-Usage: python3 build.py <tree.json> <images-dir> <site-public-dir> [more-images-dir ...]
+Usage: python3 build.py <tree.json> <images-dir> <site-public-dir> [more-images-dir ...] [--local]
 
 tree.json  - the data (see references/data-format.md)
 images-dir - photos and document pages; <key>.jpg/.jpeg/.png/.webp for every person "photo",
@@ -11,7 +11,10 @@ Writes, inside the public directory:
   data/tree.json   what every page needs: people, parents, places, stories, doc titles
   data/cards.json  source, note and grade reason of each person (loaded with the first card)
   data/docs.json   transcriptions and references (loaded with the first document)
-  img/full/        document pages: longest edge 1600 px, JPEG q80; a doc can set its own "px" and "q"
+  data/issues.json only with --local: what is not settled, for the page "Por resolver" (issues.py). Without it the file is
+                   removed: that page saves answers on this computer, so the site that is published does not have it
+  img/full/        document pages: longest edge 1600 px, JPEG q80; a doc can set its own "px" and "q",
+                   and one with "marks" gets 2400 px, because the reader enlarges the handwriting
   img/thumb/       560 px wide WebP previews
 Images are only redone when their source or size settings change; images no longer used are removed.
 Run it without -I when Pillow is installed for your user only.
@@ -21,6 +24,12 @@ import hashlib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import issues  # noqa: E402
+import mark_lines  # noqa: E402
+
+LOCAL = "--local" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--local"]
 if len(sys.argv) < 4:
     sys.exit(__doc__)
 tree_p, img_dir, out = sys.argv[1:4]
@@ -87,6 +96,7 @@ for k, d in docs.items():
     person(d.get("about"), f"docs[{k}].about")
     if not 400 <= d.get("px", 1600) <= 4000 or not 30 <= d.get("q", 80) <= 95:
         errs.append(f"docs[{k}]: px must be 400-4000 and q 30-95")
+    errs += [f"docs[{k}].marks.{e}" for e in mark_lines.problems(k, d)]
 for a in T.get("partners", []):
     for x in a:
         person(x, "partners")
@@ -108,6 +118,9 @@ for k, pl in places.items():
         person(x, f"places[{k}].people")
 if T.get("home") and T["home"] not in places:
     errs.append(f"home: '{T['home']}' not in places")
+issue_errs, issue_warns = issues.problems(T)
+errs += issue_errs
+warns += issue_warns
 for g in T.get("groups", []):
     for x in g[1]:
         person(x, f"groups['{g[0]}']")
@@ -140,7 +153,7 @@ except (OSError, ValueError):
 def make(key, src, owner):
     """write the full page and the preview; returns [width, height, version]"""
     d = docs.get(owner, {})
-    px, q = d.get("px", 1600), d.get("q", 80)
+    px, q = d.get("px", 2400 if d.get("marks") else 1600), d.get("q", 80)
     raw = open(src, "rb").read()
     stamp = hashlib.sha1(raw + f"{px}/{q}/{THUMB_W}".encode()).hexdigest()[:8]
     full, thumb = os.path.join(full_dir, key + ".jpg"), os.path.join(thumb_dir, key + ".webp")
@@ -183,8 +196,16 @@ core = {"title": f"famtri - A História de {who}",
         "people": {k: drop(p, CARD) for k, p in people.items()},
         "docs": {k: pick(d, BRIEF) for k, d in docs.items()},
         "images": images}
+unsettled = issues.find(T) if LOCAL else []
+if unsettled:
+    core["issues"] = len(unsettled)
 files = {"tree": core, "cards": {k: pick(p, CARD) for k, p in people.items()},
          "docs": {k: drop(d, BRIEF + ("px", "q")) for k, d in docs.items()}}
+issues_p = os.path.join(data_dir, "issues.json")
+if LOCAL:
+    files["issues"] = unsettled
+elif os.path.exists(issues_p):
+    os.remove(issues_p)
 sizes = []
 for name, o in files.items():
     p = os.path.join(data_dir, name + ".json")

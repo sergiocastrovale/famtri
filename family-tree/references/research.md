@@ -197,9 +197,42 @@ No images on the record's page does not mean there are none: go up to the book o
   - The index settles a year that cannot be read in a margin note. One marriage takes two images, so image ≈ 2 × record number + 3.
   - To read a long index fast, use `margin_sheets.py` with the name columns (about `--left .03-.24 --right .52-.73`), then open the page of each candidate.
     An index has slips (a child of the index was a widow of 76 in the record): it never replaces the record.
+  - **The family remembers only a first name ("an uncle in Brazil, perhaps X")?** The indexes go by first name: read that one name in every year in which the parents could have had children, keep the lines with any of
+    the parents' surnames, and open each record. Several families share the same surnames, so the parents and grandparents decide. Margins also record marriages and deaths abroad, sometimes years later.
+  - **Birth records name all four grandparents, so cousins' births find siblings of the parents** that the parish index missed: when a candidate turns out to be a cousin, note the parent as a sibling.
+  - After a small child's death, look for the same name among the next births. A jump in the printed record numbers means a missing leaf: log it as a gap, not as "not there".
   - **A ten-year index with torn pages usually has yearly ones beside it** ("Índice de nascimentos 1913"): same names, often whole. Look for them before giving up.
   - Parish books end in March 1911 and the family does not: when the parents were still young, go on in the civil births.
+    In 1911 and 1912 some parishes had their own office ("posto"), with its own numbering, bound after the main register or in another volume:
+    look in the nearest one as well. The index of the whole year may be at the end of the last volume. In the first months the margin gives only
+    the first name, so read the entries.
+  - A note in the margin of a birth gives the number of the death record. Open it: it adds the exact day, the cause and the place.
   - The civil birth says where each parent lived, so it shows a father who had emigrated. Then look for his passport in the district catalogue, by name and parish.
+  - **A sibling with other surnames is not an error by itself.** The person who declared the birth chose the surnames, and could give a child the full name of a grandparent, without the father's surname.
+    Open the birth record: it says which surnames were given and at whose request, and the four grandparents prove the family. So search the indexes for the grandparents' surnames too, not only the parents'.
+  - The wording about the grandparents tells who was dead ("domiciliada que foi ... onde faleceu"): use it as a latest date for the death.
+  - The typed indexes can have the wrong month or day. Search by name and number, and take the date from the record.
+  - **Adult deaths name the parents**, often the only record of them where old marriages are lost. Search the parish's death book for the whole couple, not for one person: widow and widower can be weeks apart, and small children turn up too.
+  - A pet name can hide several names ("Nela": Manuela, Daniela, Gabriela). List them, read each one in the index, and ask which side of the family and the real name before adding the person.
+  - **A book's dates in the catalogue can hide a hole.** "1847-1910" may jump from 1894 to 1907. Before writing "not there", check that the years you need are in it. For a small parish annexed to a neighbour, look in the neighbour's book.
+  - **One year can have a book of its own, and the long book skips it.** In Guimarães every town parish has separate books for 1894 alone: the 1891-1905 marriage book jumps over it
+    and its dates do not say so. List the ids just before and after a book, with their dates, and look for short ones inside the range.
+  - **Two books of one parish for the same years are not always copies.** A parish run as two halves ("primeira parte", "segunda parte"; Oliveira in Guimarães) kept a book for each. Compare one
+    week in both: different names mean two halves, and both must be read.
+  - **Follow the entry numbers when you read margins.** An unbroken 1, 2, 3… for the whole year is what makes a negative safe; a jump is a page or a book you have not seen.
+  - **Someone missing from every parish of a town may have died in its hospital.** The hospital kept its own death register, and the parish books can leave those deaths out. The catalogue files it under the
+    parish where the building stood, as ordinary deaths: a small parish with far too many pages is the sign. In Guimarães it is `amap` 181563 (under Azurém, 1889-1897), with an index by first name at the
+    front; it gives age, husband or wife, parents, day of entry and cause of death. Look there before the parishes around the town.
+  - **A blurred margin note:** enlarge it, mark what is clear and what is not, and show it to the owner: people who know the local church names read them better. Words broken at the line end help ("Caste-/lo").
+    Then find the record it points to, which is usually clear. Never use AI image enhancement to read it: it invents letters.
+  - A marriage that says "viúvo de" someone else means one more marriage in between: search it, and its children are half-siblings.
+  - **A remembered sibling who is in no record may be one you already have, under another name.** Put the births of the couple's known children in order: if there is no gap where the relative should be, compare each sibling with what the family says
+    (older or younger, married or not, when and where they died) and read the margins of their baptisms. Keep both people, with the deduction in the notes, until the family or a record confirms it.
+  - **Before about 1800 one person can use two surnames**, the father's in some records and the mother's in others, and children take either. Search both. Same wife, hamlet and grandparents under both names prove it is one person.
+  - **A marriage missing from the home parish is usually in the bride's.** The children's baptisms name the maternal grandparents and their parish: look there.
+  - **Archives that type entry by entry (AMAP Guimarães):** `archeevo_typed.py` fetches whole years, filters by father, mother or grandparents, and lists the entries that were never typed. Then open only those pages.
+    Much faster than reading margins, but a negative is only as good as the typing. Test the filter on children you already know.
+  - **To prove that a nickname belongs to a recorded person**, look for a paper with both names, or with one name and a fact the family knows about the other: the death record (address, parents, civil status), the grave, a memorial card, a letter.
   - It may name a grandfather whom the baptisms call unknown. Whoever declared the birth said so, and may have been wrong: tell the owner, do not add him on that alone (rule 6).
   - Someone born after about 1922 is too young to be in the online marriages. For their brothers and sisters use death notices and passports, by the parents' names.
 - The ADB has yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),
@@ -219,6 +252,20 @@ No images on the record's page does not mean there are none: go up to the book o
     paternity: tell the owner, keep it off the site unless they authorize it (rule 6).
 - **Hospital deaths** are registered in the hospital's parish (Braga: Hospital de São Marcos → S. João do Souto).
 - **Recent deaths:** funeral-home pages and local obituary sites (with photos) — screenshot them.
+- **Guimarães (`amap`): the entry of one baptism says it has no image, but the parish book it belongs to is digitised.** The entry's JSON gives the book in `Parent`:
+  `archeevo_book.py <Parent> <dir> --base https://archeevo.amap.pt/api`, and the folio is in the reference code. Open the page before publishing: the typed entries
+  misread names (a rare name turned into a common one). When the record and the tree spell a name differently, compare several baptisms of the children, and say on the card which forms exist.
+- **Test every branch copied from FamilySearch against the couple's marriage record.** With common names, its public tree can attach a namesake from another family, and every ancestor above is then wrong.
+  Portuguese marriages of about 1860-1910 give age, parish of birth and parents, sometimes the exact birth dates of both: then open the baptism of that date. If the person is another one, take the whole
+  branch out, put the wrong candidate in `ruledOut` with the record that excludes them, and log it. Where they married is in a child's baptism ("recebidos na de ...").
+  - Foundlings can be in a book of their own, apart from the parish's other baptisms. A catalogue search by year misses entries: search the father's full name too.
+- **Going back past the oldest couple** (Minho parishes, about 1770-1860):
+  - Look for their marriage in the groom's parish as well as the bride's. Custom says the bride's, but it is not a rule.
+  - Around 1800-1845 some priests also name the grandparents in marriages, and most name them in baptisms. So look for the marriage of the couple AND for the baptism of each of them: together they
+    can give three generations. Then look in the same marriage book for the parents of both.
+  - A godparent described as "tio" or "irmã" of someone is a sibling the tree lacks. "Tio paterno" settles the side; "tio" alone does not: surname and parish suggest it, so `prov`.
+  - A woman's surname can change completely between records. Compare husband, hamlet, parish of origin and grandparents before deciding there are two women, and put both names on the card.
+  - An 18th-century marriage can quote the bride's baptism (date and folio): a birth date without opening the baptism book.
 - **Notary deeds** (escrituras, partilhas) in district/municipal archives often name all heirs.
 - **Inquirições de genere** (priests' ancestry checks) can give 3–4 generations at once.
 
@@ -263,6 +310,7 @@ Free routes, best first:
   Look up dead brothers and sisters the same way: old business directories in Arquivo.pt's full-text search give name, trade and parish. That is a lead, not proof.
 - **Death notices** (`atesempre.pt` and funeral homes in the north, about 2015 to today): **the first thing to try for a grandparent who died in the last ten years.**
   They often give the full name, birth date, parish and both parents, which is what the closed birth records would say.
+  Compound names ("Maria do Carmo") find little, because the card often shows only first and last name: no result there proves nothing. Try every spelling of a rare name.
   `node scripts/atesempre.mjs --name <first name> --place <town where they died> [--grep "<surname>"] --out docs/atesempre`
   - Search the first name with the town of death, not of birth. The card shows only first and last name, so the full name is found by opening each one.
   - Match on two facts besides the name (address, trade, birthplace, spouse). Then prove the parents in the registers: the family gives the names by
@@ -438,6 +486,9 @@ Formulas, letters, abbreviations, dates and the reading method: `references/pale
 - **Margin notes are the bridge over 1911.** Baptisms of about 1880–1911 carry the later marriage (date, parish, entry number, the spouse's parents) and
   death, seen written as late as the 1970s. A marriage margin gives the numbers of both baptisms ("n.º 23 de 1890"). One baptism can lead straight to
   the other three records, in another parish too. Read the margin before searching any further book.
+- **A "boletim" number in a margin note is not the number of the death or marriage entry.** It is the slip one registry office sent to another, filed there by year and bundle ("maço"). The entry itself is in the
+  office of the place named in the note: ask for it by name, date and parish.
+- **Porto, deaths after 1911** (information): no civil death books found online at AD Porto (`ADPRT`); tombo.pt's parish books stop in 1911. The city's archive, gisaweb.cm-porto.pt, did not answer on 1 Jan 2027.
 - From the living memory of the family to the books: find a brother or sister who had a passport (it names both parents), then the father's baptism.
 - In the north b and v are swapped (Abílio/Avílio, Vieira/Bieira): search and read both.
 - A woman's surname can come from either parent, or from a grandmother whose first name she shares. Different surnames in two records are not two women:

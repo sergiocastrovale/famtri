@@ -30,6 +30,8 @@ IGNORE = """__pycache__/
 books/
 # documents kept out of git
 extra/
+# files the owner leaves for the assistant; they go to docs/ when they are used
+inbox/
 # exports for other programs: made from tree.json, may hold private data
 *.ged
 """
@@ -89,7 +91,7 @@ def create(root):
     build = os.path.relpath(os.path.join(HERE, "build.py"), os.path.realpath(site)).replace(os.sep, "/")
     text = DATA.sub(lambda m: f"{PYTHON} {build}", open(p, encoding="utf-8").read())
     open(p, "w", encoding="utf-8").write(text)
-    for d in ("docs", "images", "books", "extra/docs", "extra/images"):
+    for d in ("docs", "images", "books", "extra/docs", "extra/images", "inbox"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
 
     def new(name, content):
@@ -100,7 +102,7 @@ def create(root):
     new(".gitignore", IGNORE)
     new("CLAUDE.md", open(os.path.join(SKILL, "assets", "CLAUDE.md"), encoding="utf-8").read())
     new("RESEARCH.md", "# Research log\n\nRounds, newest last: what was searched, exact pages read, finds, negatives, open leads.\n")
-    new("HANDOFF.md", "# Handoff\n\n- Answers to ONBOARDING.md:\n- Owner decisions:\n- Waiting on the owner:\n- Next:\n")
+    new("HANDOFF.md", "# Handoff\n\n- Answers to ONBOARDING.md:\n- Owner decisions:\n- Next:\n")
     print(f"created {root}\nnext: cd {site} && npm install && npm run dev  (first copy .env.example to .env and fill it in)")
 
 

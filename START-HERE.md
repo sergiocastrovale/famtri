@@ -24,8 +24,10 @@ family-tree/
     new_project.py              start a project, or save a changed site back into the skill
     build.py                    checks tree.json, writes the site's data and images
     audit.py                    traceability audit (run before every build)
+    issues.py                   lists what is not settled, and the owner's answers to it
     story_candidates.py         lists what in the tree may be worth a story (reads only)
     archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
+    archeevo_typed.py           all typed entries of some years: filter by parents, list the entries never typed
     archeevo_capture.py         keep a catalogue record that has no scan (text + screenshots)
     archeevo_book.py            download a whole Archeevo book
     recruits.py                 match the tree with indexed military registers: birth dates, parents, brothers
@@ -36,6 +38,8 @@ family-tree/
     geneweb_import.py           add all the ancestors and siblings such a base knows
     atesempre.mjs               search recent death notices (north of Portugal): full names, birth, parents
     margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
+    clear_crop.py               enlarged crops with the background removed, to read faint or stained ink
+    mark_lines.py               say where on the scan each transcription line is, so the site can show the handwriting
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
     geneapt.py                  search GeneaPT: parish records and passports of the whole country (no login)
@@ -78,6 +82,7 @@ profissoes/
 
 - Node.js 20.19 or newer, for the website.
 - Python 3 with `Pillow` (plus `openpyxl`/`xlrd` only if you have family spreadsheets).
+- Optional: [Tesseract](https://tesseract-ocr.github.io), to mark the lines of printed pages automatically (`mark_lines.py printed`).
 - Internet access for the archives. Some Portuguese archives block foreign IPs — a VPN may be needed.
 - Optional: a free FamilySearch account (for indexed records and book images), an Immich photo
   library (for portraits), budget for paid civil certificates (~€10 each) if you want records that

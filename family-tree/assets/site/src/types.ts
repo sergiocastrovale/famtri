@@ -50,6 +50,28 @@ export interface Doc {
   about?: string
 }
 
+/** A piece of a scan: image key, then left, top, right and bottom from 0 to 1 */
+export type Box = [image: string, x0: number, y0: number, x1: number, y1: number]
+
+/** A [?] of the transcription: the possible readings and where the word is */
+export interface Doubt {
+  /** the field, the line, and which [?] of that line */
+  at: ['lines' | 'margin', number, number]
+  boxes?: Box[]
+  reading?: string
+  other?: string
+  sure?: 'high' | 'medium' | 'low'
+}
+
+/** Where the handwriting is (scripts/mark_lines.py) */
+export interface Marks {
+  entry?: Box[]
+  /** one list per transcription line; empty when it was not located */
+  lines?: Box[][]
+  margin?: Box[][]
+  doubts?: Doubt[]
+}
+
 /** The part of a document only the viewer shows (data/docs.json) */
 export interface DocDetail {
   ref?: string
@@ -61,6 +83,7 @@ export interface DocDetail {
   lines?: string[]
   margin?: string[]
   plain?: string
+  marks?: Marks
 }
 
 export interface Story {
@@ -90,6 +113,37 @@ export interface Place {
   people?: string[]
 }
 
+export type IssueKind = 'question' | 'reading' | 'alive' | 'document' | 'missing' | 'uncertain' | 'unconfirmed'
+export type IssueStep = 'read' | 'vpn' | 'download' | 'request' | 'research' | 'ask'
+
+/** Something not settled (data/issues.json, made by scripts/issues.py) */
+export interface Issue {
+  id: string
+  kind: IssueKind
+  /** the owner can answer it without research */
+  now: boolean
+  person?: string
+  doc?: string
+  at?: Doubt['at']
+  what?: string
+  value?: string
+  /** may be living: ask, never search */
+  living?: boolean
+  why?: string
+  ask?: string
+  tried?: string[]
+  steps?: { do: IssueStep; text: string; url?: string; mail?: string }[]
+}
+
+export type AnswerChoice =
+  'text' | 'read' | 'other' | 'm' | 'f' | 'alive' | 'dead' | 'done' | 'research' | 'unknown'
+export interface Answer {
+  choice: AnswerChoice
+  text: string
+  date: string
+  applied: { date: string; note: string } | null
+}
+
 export interface Tree {
   lang?: string
   title?: string
@@ -107,6 +161,8 @@ export interface Tree {
   press?: PressItem[]
   history?: [from: number, to: number | string, label?: string][]
   groups?: [string, string[]][]
+  /** how many things are not settled; only in `npm run dev` */
+  issues?: number
   /** width and height of the full image, and a version that changes with it */
   images: Record<string, [width: number, height: number, version: string]>
 }

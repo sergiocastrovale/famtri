@@ -63,6 +63,14 @@ export function usePanZoom(svg: Readonly<Ref<SVGSVGElement | null>>) {
     before = here
     expanded.value = true
   }
+  /** bring a part into view, as large as it fits */
+  function show([x, y, width, height]: ViewBox) {
+    const { clientWidth, clientHeight } = svg.value ?? {}
+    if (!clientWidth || !clientHeight) return
+    const ratio = clientWidth / clientHeight
+    const [wide, tall] = [Math.max(width, height * ratio), Math.max(height, width / ratio)]
+    glide([x - (wide - width) / 2, y - (tall - height) / 2, wide, tall])
+  }
   const centreOn = (x: number, y: number) => set([x - view[2] / 2, y - view[3] / 2, view[2], view[3]])
   /**
    * Bring a point to the middle of what is right of a bar `inset` pixels wide,
@@ -167,7 +175,8 @@ export function usePanZoom(svg: Readonly<Ref<SVGSVGElement | null>>) {
 
   const listeners = new AbortController()
   onMounted(() => {
-    const element = svg.value!
+    const element = svg.value
+    if (!element) return // no image to move
     const { signal } = listeners
     element.addEventListener('wheel', onWheel, { passive: false, signal })
     element.addEventListener('dblclick', (event) => zoomAt(2, event.clientX, event.clientY), { signal })
@@ -182,5 +191,5 @@ export function usePanZoom(svg: Readonly<Ref<SVGSVGElement | null>>) {
     listeners.abort()
   })
 
-  return { box, expanded, start, toggleWhole, zoom, centreOn, goTo }
+  return { box, expanded, start, toggleWhole, zoom, show, centreOn, goTo }
 }

@@ -38,6 +38,24 @@ def run(what, *command, cwd=None, quiet=r"(?!)"):
     return r.stdout
 
 
+def ruled_page(folder):
+    """a made-up page, 12 sloping rows of strokes and no words, to test mark_lines.py"""
+    import json
+    from PIL import Image, ImageDraw
+    page = Image.new("L", (1200, 900), 225)
+    draw = ImageDraw.Draw(page)
+    for row in range(12):
+        for x in range(150, 1050, 14):
+            draw.line((x, 150 + row * 50, x + 6, 130 + row * 50), fill=40, width=3)
+    page = page.rotate(-1.5, fillcolor=225)
+    os.makedirs(os.path.join(folder, "images"))
+    page.save(os.path.join(folder, "images", "doc-x.png"))
+    with open(os.path.join(folder, "tree.json"), "w", encoding="utf-8") as f:
+        json.dump({"people": {}, "docs": {"doc-x": {"title": "x", "lines": ["a [?]", "b"], "files": ["images/doc-x.png"]}}}, f)
+    with open(os.path.join(folder, "spec.json"), "w", encoding="utf-8") as f:
+        json.dump({"lines": ["1:0-3:50", "3:50-12:100"], "doubts": [{"at": ["lines", 0, 0], "span": "2:90-3:10", "reading": "x"}]}, f)
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")   # a Windows console cannot show every character the build prints
     py = sys.executable
@@ -63,8 +81,19 @@ def main():
         run("the scripts compile", py, "-I", "-m", "compileall", "-q", skills)
         run("create an empty project", py, "-I", tool("new_project.py"), project)
         run("audit", py, "-I", tool("audit.py"), "tree.json", "--images", "images", cwd=project, quiet=r"^(warning|ERROR):")
+        found = run("no open issues in an empty project", py, "-I", tool("issues.py"), "tree.json", cwd=project)
+        if not found.startswith("0 open issues"):
+            sys.exit(f"FAILED an empty project must have no issues\n{found}")
         run("GEDCOM export", py, "-I", tool("gedcom.py"), "tree.json", "empty.ged", "--include-living", cwd=project)
         run("GEDCOM check", py, "-I", tool("gedcom.py"), "--check", "empty.ged", cwd=project)
+        page = os.path.join(tmp, "page")
+        ruled_page(page)
+        found = run("find the rows of a page", py, tool("mark_lines.py"), "sheet", "tree.json", "doc-x", "rows", "--entry", "doc-x:.1:.1:.9:.9", cwd=page)
+        if ": 12 rows" not in found:
+            sys.exit(f"FAILED mark_lines.py must find 12 rows\n{found}")
+        run("mark its lines", py, tool("mark_lines.py"), "save", "tree.json", "doc-x", "rows.json", "spec.json", cwd=page)
+        run("draw the marks", py, tool("mark_lines.py"), "check", "tree.json", "doc-x", "check.png", cwd=page)
+        run("audit the marks", py, "-I", tool("audit.py"), "tree.json", cwd=page, quiet=r"marks|\[\?\]|ERROR")
         jobs = os.path.join(skills, "profissoes", "scripts", "occupation_audit.py")
         if os.path.exists(jobs):
             run("occupation audit", py, "-I", jobs, "tree.json", cwd=project)
@@ -73,6 +102,8 @@ def main():
             site = os.path.join(project, "site")
             run("install the site", npm, "ci", "--no-audit", "--no-fund", cwd=site)
             run("build the site", npm, "run", "build", cwd=site, quiet=r"^(warning:|no image for:)|\bwarn(ing)?\b.*(vite|rollup)")
+            if os.path.exists(os.path.join(site, "dist", "data", "issues.json")):
+                sys.exit("FAILED the published site must not have issues.json")
             run("the site equals the skill's copy", py, "-I", tool("new_project.py"), "--check-site", site)
     print("the skills work on their own")
 

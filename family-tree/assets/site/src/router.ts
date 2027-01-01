@@ -14,6 +14,7 @@ const all: RouteRecordRaw[] = [
   page('map', () => import('./pages/MapPage.vue')),
   page('open', () => import('./pages/PedigreePage.vue')),
   page('list', () => import('./pages/ListPage.vue')),
+  page('todo', () => import('./pages/TodoPage.vue')),
   page('how', () => import('./pages/HowPage.vue')),
 ]
 
@@ -22,6 +23,8 @@ const empty = new Set<PageName>()
 if (!tree.press?.length) empty.add('press')
 if (!tree.stories?.length) empty.add('stories')
 if (!Object.values(tree.places ?? {}).some((place) => place.lat != null)) empty.add('map')
+// only in `npm run dev`, where the answers can be saved
+if (!tree.issues) empty.add('todo')
 const routes = all.filter((route) => !empty.has(route.name as PageName))
 
 // links shared while the page still lived after a #

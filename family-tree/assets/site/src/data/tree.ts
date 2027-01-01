@@ -1,5 +1,5 @@
 import { shallowRef } from 'vue'
-import type { CardDetail, DocDetail, Tree } from '../types'
+import type { CardDetail, DocDetail, Issue, Tree } from '../types'
 
 const base = import.meta.env.BASE_URL
 
@@ -34,6 +34,8 @@ function lazy<T>(name: string) {
 
 export const useCardDetails = lazy<Record<string, CardDetail>>('cards')
 export const useDocDetails = lazy<Record<string, DocDetail>>('docs')
+/** only in `npm run dev` */
+export const useIssues = lazy<Issue[]>('issues')
 
 const url = (folder: string, key: string, ext: string) =>
   `${base}img/${folder}/${encodeURIComponent(key)}.${ext}?${tree.images[key]?.[2]}`

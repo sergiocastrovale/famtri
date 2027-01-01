@@ -46,8 +46,9 @@ One file drives the whole site. `scripts/build.py` validates it and writes the J
       "imgs": ["<doc key>__full", …],                                      // extra images/<key>__<tag>.* shown in the viewer
       "lines": ["line-by-line transcription; tag names as [[Name|role]]; unreadable = [?]"],
       "margin": ["margin notes (may use [[Name|role]])"], "plain": "plain-language summary (HTML)",
+      "marks": {…},                // optional: where on the scan each line is, see "Marks" below
       "about": "<id>",             // whose record it is; hides a sibling's record in Direct even when it also names the parents
-      "px": 1300, "q": 60          // optional image size for this doc (longest edge, JPEG quality; default 1600 / 80)
+      "px": 1300, "q": 60          // optional image size for this doc (longest edge, JPEG quality; default 1600 / 80, or 2400 / 80 with marks)
     }
   },
   "press": [{"date": "YYYY-MM-DD", "source": "Newspaper", "title": "HTML", "text": "HTML",
@@ -94,6 +95,42 @@ One file drives the whole site. `scripts/build.py` validates it and writes the J
   `name` contained in their `place` text. Only places with `lat`/`lon` are drawn. The year slider uses each
   person's earliest year (docs or birth).
 
+## Marks
+Where the handwriting of each transcription line is. Written by `scripts/mark_lines.py`, never by hand.
+A box is `[image key, x0, y0, x1, y1]`: fractions of the page, 0 to 1, after turning it as its EXIF says.
+
+```jsonc
+"marks": {
+  "entry":  [["<doc key>__p2", 0.56, 0.81, 0.90, 0.92], ["<doc key>", 0.13, 0.11, 0.44, 0.57]],  // the entry, in reading order
+  "lines":  [[["<doc key>", 0.13, 0.11, 0.44, 0.17]], []],   // one list per item of "lines"; [] = not located
+  "margin": [[…]],                                           // one list per item of "margin"
+  "doubts": [{"at": ["lines", 0, 0],                         // the first [?] of lines[0]
+              "boxes": [["<doc key>", 0.35, 0.11, 0.44, 0.14]],
+              "reading": "…", "other": "other possible reading, when there is one", "sure": "high|medium|low"}],
+  "of": {"<doc key>": "1a2b3c4d"}                            // start of each image's SHA-1, to notice a replaced scan
+}
+```
+When `lines`, `margin` or `imgs` change, mark the document again: the lists follow the order of the text.
+
+## Issues
+What is not settled is found by `scripts/issues.py` each time, from the data: nothing to write. `issues` holds only what a person or the assistant adds.
+The key is the issue's id (`issues.py tree.json --list` shows them); `question:<short name>` and `document:<short name>` exist only here.
+
+```jsonc
+"issues": {
+  "missing:<person>:born": {
+    "why": "what is known and why it is not enough",
+    "ask": "a better question, in the owner's language",    // moves the issue to the ones the owner can answer now
+    "tried": ["books, pages and searches already done"],
+    "steps": [{"do": "read|vpn|download|request|research|ask", "text": "…", "url": "optional", "mail": "optional text ready to send"}],
+    "skip": "reason"                                        // never shown or asked again
+  },
+  "question:<short name>": {"ask": "…", "person": "<id, optional>", "doc": "<doc key, optional>"}
+}
+```
+**`answers.json`**, next to `tree.json`, is written by the page "Por resolver": `{"<issue id>": {"choice": "text|read|other|m|f|alive|dead|done|research|unknown",
+"text": "… (with read and other, the reading chosen)", "date": "…", "applied": null}}`. The assistant reads it with `issues.py --answers` and closes each one with `--applied`. Keep it in git with the tree.
+
 ## Images
 `images/<key>.jpg` (or .jpeg/.png/.webp) for every `photo`, every `docs` key and every press `doc`. The doc
 image should be the **full scanned page** containing the entry (the viewer lets the reader zoom), not a
@@ -114,13 +151,14 @@ date needs `"died": "data desconhecida"`, or counts as possibly living and is le
 `scripts/build.py <tree.json> <images> site/public` writes `data/tree.json` (what every page needs), `data/cards.json`
 (`src`, `note`, `link`, `gradeWhy`, `ruledOut`: loaded with the first card), `data/docs.json` (transcriptions and references: loaded
 with the first document), `img/thumb/` (560 px previews) and `img/full/`. Only changed images are redone.
+With `--local`, which only `npm run dev` uses, it also writes `data/issues.json` for the page "Por resolver"; without it that file is removed.
 
 ## Validation (build fails on)
 Unknown ids in `root`, `focus`, `parents`, `children`, `partners`, `stories`, `press.people`, `places.people`,
-`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`; a `ruledOut` entry without `who` or `why`.
+`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`; a `ruledOut` entry without `who` or `why`; `marks` with a box outside the page, an image of another document, a list as long as the text is not, or a doubt where there is no `[?]`; an entry in `issues` with an unknown id, person, document, field or step.
 Warnings: places without coordinates, stories with neither doc nor person or without a marked `[[name]]`, people without a name or without `src`, a `ruledOut` entry without `src`, a site that differs from the skill's copy.
 
 **Before every build, also run the traceability audit** (stricter than the build):
 `python3 -I scripts/audit.py tree.json --images images` — see the script's docstring for the full check
 list (src on every named person, doc keys cited anywhere must exist, docs re-traceable via url/files,
-`files` paths on disk, a `siblings` status for every direct person, `ok` people with zero attached docs, docs attached to nobody).
+`files` paths on disk, a `siblings` status for every direct person, `ok` people with zero attached docs, docs attached to nobody, `[?]` without a doubt and replaced scans in documents with `marks`, an entry in `issues` whose issue is closed).

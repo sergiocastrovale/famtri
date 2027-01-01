@@ -9,7 +9,8 @@ One entry at a time, at full resolution, in three passes:
 3. **Doubts.** Only now the hard words. Compare each letter with a clear one by the same hand: on the same page, in the entry before or after.
 
 For every doubtful word write your reading, the other possible reading, and how sure you are (high, medium, low). Low goes in the
-transcription as `[?]`, never as a guess. Say at the end what the entry does **not** tell.
+transcription as `[?]`, never as a guess. The readings and how sure you are go in the document's `marks.doubts` (`scripts/mark_lines.py`), so the
+owner can compare them with the handwriting. Say at the end what the entry does **not** tell.
 
 - **Names are where mistakes happen.** The formulas come out right, so a wrong surname looks convincing. Compare the name with another record of the
   same person (the marriage, a sibling's baptism, the index) before trusting it.

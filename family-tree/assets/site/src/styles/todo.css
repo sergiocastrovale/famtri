@@ -1,0 +1,197 @@
+.todo-kinds {
+  margin-top: -12px;
+}
+.todo-kinds button {
+  padding: 5px 11px;
+}
+.issue {
+  max-width: 760px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: clamp(18px, 4vw, 34px);
+}
+.issue h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.25;
+}
+.issue h3 {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 14px 0 6px;
+}
+.issue-doc {
+  color: var(--ink-2);
+  font-size: 14px;
+  margin: 6px 0 14px;
+}
+.issue-who {
+  margin-top: 14px;
+}
+.issue-thumb {
+  max-width: 260px;
+  margin: 10px 0;
+}
+.issue-thumb img {
+  width: 100%;
+  height: auto;
+}
+.issue blockquote {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 14px 0;
+}
+.issue mark {
+  background: color-mix(in srgb, var(--q3) 35%, transparent);
+  padding: 0 3px;
+}
+.issue .crop {
+  background: none;
+}
+.issue-do,
+.issue-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.issue-form {
+  margin-top: 18px;
+}
+.issue-do button,
+.issue-form button,
+.issue-sex button {
+  border: 1px solid var(--rule);
+  background: #fff;
+  border-radius: 99px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+.issue-form button[type='submit'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.issue button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.issue input,
+.issue textarea {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 9px 11px;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+.issue textarea {
+  flex-basis: 100%;
+  resize: vertical;
+}
+.issue-list,
+.issue-sex {
+  list-style: none;
+}
+.issue-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+.issue-list label {
+  flex: 1 1 230px;
+}
+.issue-list em {
+  font-family: var(--serif);
+  color: var(--ink-2);
+}
+.issue-sex {
+  margin-top: 14px;
+}
+.issue-sex li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+}
+.issue-sex span {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.issue-sex small {
+  margin-left: 8px;
+  color: var(--ink-3);
+}
+.issue-more {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.issue-more ul,
+.issue-more ol {
+  padding-left: 18px;
+}
+.issue-more pre {
+  white-space: pre-wrap;
+  font: inherit;
+  padding: 10px;
+  background: var(--paper);
+}
+.todo-nav {
+  display: flex;
+  justify-content: space-between;
+  max-width: 760px;
+  margin-top: 14px;
+}
+.todo-nav .scb {
+  margin-left: 0;
+}
+.todo-note,
+.todo-failed {
+  margin: 22px 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.todo-failed {
+  color: var(--s2);
+}
+.todo-done {
+  list-style: none;
+  max-width: 760px;
+}
+.todo-done li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.todo-done p {
+  font-family: var(--serif);
+  font-size: 17px;
+  margin: 3px 0;
+}
+.todo-done small {
+  color: var(--ink-3);
+}
