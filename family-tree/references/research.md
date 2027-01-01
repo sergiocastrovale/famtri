@@ -200,6 +200,8 @@ No images on the record's page does not mean there are none: go up to the book o
   - **A ten-year index with torn pages usually has yearly ones beside it** ("Índice de nascimentos 1913"): same names, often whole. Look for them before giving up.
   - Parish books end in March 1911 and the family does not: when the parents were still young, go on in the civil births.
   - The civil birth says where each parent lived, so it shows a father who had emigrated. Then look for his passport in the district catalogue, by name and parish.
+  - **Archives that type entry by entry (AMAP Guimarães):** `archeevo_typed.py` fetches whole years, filters by father, mother or grandparents, and lists the entries that were never typed. Then open only those pages.
+    Much faster than reading margins, but a negative is only as good as the typing. Test the filter on children you already know.
   - It may name a grandfather whom the baptisms call unknown. Whoever declared the birth said so, and may have been wrong: tell the owner, do not add him on that alone (rule 6).
   - Someone born after about 1922 is too young to be in the online marriages. For their brothers and sisters use death notices and passports, by the parents' names.
 - The ADB has yearly **death indexes** for later years: name, register number, date and parish only (no age, parents or cause),

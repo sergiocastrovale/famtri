@@ -216,6 +216,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    `references/research.md`). Save every downloaded page under `docs/<book>/` (rule 11) and record the
    source identifiers. A marriage gives both sets of parents; a child's baptism often gives all four
    grandparents — the fastest way back one generation. Read entry by entry; record image numbers.
+   When the archive has typed its entries one by one (AMAP), run `scripts/archeevo_typed.py` first: it filters whole years by the parents and lists the entries
+   that were never typed, so that only those pages have to be read.
    When the parish has a GHP database, run `python3 -I scripts/geneweb.py <base> --search "<surname>"` first: it can
    give ten generations in minutes. It is a derived source (`prov`); confirm each link on the register page.
    Then run `python3 -I scripts/porgener.py --leads tree.json --in <district code>` (PorGener): for each ancestor where the tree

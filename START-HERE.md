@@ -26,6 +26,7 @@ family-tree/
     audit.py                    traceability audit (run before every build)
     story_candidates.py         lists what in the tree may be worth a story (reads only)
     archeevo_search.py          search Archeevo catalogues (AMAP Guimarães, ADB Braga, …)
+    archeevo_typed.py           all typed entries of some years: filter by parents, list the entries never typed
     archeevo_capture.py         keep a catalogue record that has no scan (text + screenshots)
     archeevo_book.py            download a whole Archeevo book
     recruits.py                 match the tree with indexed military registers: birth dates, parents, brothers
