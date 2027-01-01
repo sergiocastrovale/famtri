@@ -21,12 +21,16 @@ Checks (errors fail the audit, warnings are printed but don't fail):
   warn   a direct person with a known parent has no `siblings` status: every person's
          brothers and sisters must be searched, or marked `unsearched` with the reason;
   warn   the `siblings` status contradicts the tree (`none` with siblings present,
-         `complete` with none recorded and no note).
+         `complete` with none recorded and no note);
+  warn   a document with `marks` has a [?] without a doubt, or its scan was replaced after it was marked.
 
 With --images <dir>, also warns when a doc/person key has no image file there.
 Exits 1 if any error was found, 0 otherwise.
 """
 import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mark_lines  # noqa: E402
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -73,6 +77,30 @@ for key, d in docs.items():
             (warns if f.startswith("extra/") else errs).append(f"docs[{key}].files: '{f}' not found on disk (originals must be saved, rule 11)")
     if key not in cited:
         warns.append(f"docs[{key}]: attached to nobody — invisible on every card; attach it in the people it proves")
+
+# where the handwriting of each line is: a count of what is left, and warnings only for what was marked
+written = [k for k, d in docs.items() if d.get("lines")]
+unmarked = [k for k in written if not docs[k].get("marks")]
+if unmarked:
+    print(f"transcriptions without marks: {len(unmarked)} of {len(written)}" + (f": {' '.join(unmarked)}" if "--missing" in sys.argv else " (--missing lists them)"))
+for key, d in docs.items():
+    marks = d.get("marks")
+    if not marks:
+        continue
+    bad = mark_lines.problems(key, d)
+    errs += [f"docs[{key}].marks.{e}" for e in bad]
+    if bad:
+        continue
+    known = {tuple(x["at"]) for x in marks.get("doubts", [])}
+    for field in ("lines", "margin"):
+        for i, text in enumerate(d.get(field, [])):
+            for n in range(mark_lines.doubts_in(text)):
+                if (field, i, n) not in known:
+                    warns.append(f"docs[{key}].{field}[{i}]: [?] number {n} has no entry in marks.doubts")
+    for image, old in marks.get("of", {}).items():
+        path = mark_lines.find_image(root_dir, image)
+        if path and mark_lines.stamp(path) != old:
+            warns.append(f"docs[{key}]: the scan '{image}' changed after it was marked — mark the lines again (scripts/mark_lines.py)")
 
 # siblings (rule 13): root, partners and every ancestor
 PAR, SIB = T.get("parents", {}), T.get("siblings", {})

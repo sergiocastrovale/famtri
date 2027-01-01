@@ -233,6 +233,11 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    side by side: the names of six images at a glance.
    Faint or stained ink: `python3 -I scripts/clear_crop.py <out.png> <zoom> <page.jpg>:<x0>:<y0>:<x1>:<y1>` removes the background. For reading only, never for the site.
    `archeevo_book.py` ends by naming the pages it could not fetch: a range with a missing page does not count as read.
+   **After each transcription, mark where its lines are** on the scan: `python3 scripts/mark_lines.py sheet`, then `save`, then `check` (its first lines explain them).
+   Look at the sheet and at the check image: a wrong box makes a wrong reading look checked. Give every `[?]` its doubt, with both readings.
+   Printed pages (catalogue cards, web pages) need no sheet: `mark_lines.py printed tree.json <doc> [<doc> ...]` marks them by itself, many at a time. Do those first.
+   Marking an older project: `audit.py --missing` lists what is left; start with the documents that have a `[?]`, four at a time.
+   Marking means reading the scan again, so correct the transcription mistakes it shows.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
 4. **Scale with agents.** For a book of 200+ images, split image ranges across sub-agents with a shared
    brief: targets (names, places, date windows), the exact crop/notes format, and "report only, I verify".

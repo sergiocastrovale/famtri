@@ -38,6 +38,7 @@ family-tree/
     atesempre.mjs               search recent death notices (north of Portugal): full names, birth, parents
     margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
     clear_crop.py               enlarged crops with the background removed, to read faint or stained ink
+    mark_lines.py               say where on the scan each transcription line is, so the site can show the handwriting
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
     geneapt.py                  search GeneaPT: parish records and passports of the whole country (no login)
@@ -80,6 +81,7 @@ profissoes/
 
 - Node.js 20.19 or newer, for the website.
 - Python 3 with `Pillow` (plus `openpyxl`/`xlrd` only if you have family spreadsheets).
+- Optional: [Tesseract](https://tesseract-ocr.github.io), to mark the lines of printed pages automatically (`mark_lines.py printed`).
 - Internet access for the archives. Some Portuguese archives block foreign IPs — a VPN may be needed.
 - Optional: a free FamilySearch account (for indexed records and book images), an Immich photo
   library (for portraits), budget for paid civil certificates (~€10 each) if you want records that

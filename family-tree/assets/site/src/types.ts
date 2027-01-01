@@ -50,6 +50,28 @@ export interface Doc {
   about?: string
 }
 
+/** A piece of a scan: image key, then left, top, right and bottom from 0 to 1 */
+export type Box = [image: string, x0: number, y0: number, x1: number, y1: number]
+
+/** A [?] of the transcription: the possible readings and where the word is */
+export interface Doubt {
+  /** the field, the line, and which [?] of that line */
+  at: ['lines' | 'margin', number, number]
+  boxes?: Box[]
+  reading?: string
+  other?: string
+  sure?: 'high' | 'medium' | 'low'
+}
+
+/** Where the handwriting is (scripts/mark_lines.py) */
+export interface Marks {
+  entry?: Box[]
+  /** one list per transcription line; empty when it was not located */
+  lines?: Box[][]
+  margin?: Box[][]
+  doubts?: Doubt[]
+}
+
 /** The part of a document only the viewer shows (data/docs.json) */
 export interface DocDetail {
   ref?: string
@@ -61,6 +83,7 @@ export interface DocDetail {
   lines?: string[]
   margin?: string[]
   plain?: string
+  marks?: Marks
 }
 
 export interface Story {
