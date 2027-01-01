@@ -257,7 +257,7 @@ def save(root, tree, key, doc, a):
             marks[field] = [boxes(v) for v in spec[field]]
     for doubt in spec.get("doubts", []):
         doubt = dict(doubt)
-        doubt["boxes"] = boxes(doubt.pop("span", ""))
+        doubt["boxes"] = boxes(doubt.pop("span", doubt.get("boxes", "")))
         marks.setdefault("doubts", []).append(doubt)
     used = {b[0] for v in [marks["entry"], *marks.get("lines", []), *marks.get("margin", []), *(d["boxes"] for d in marks.get("doubts", []))] for b in v}
     marks["of"] = {k: stamp(find_image(root, k)) for k in sorted(used) if find_image(root, k)}

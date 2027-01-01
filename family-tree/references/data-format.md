@@ -112,6 +112,25 @@ A box is `[image key, x0, y0, x1, y1]`: fractions of the page, 0 to 1, after tur
 ```
 When `lines`, `margin` or `imgs` change, mark the document again: the lists follow the order of the text.
 
+## Issues
+What is not settled is found by `scripts/issues.py` each time, from the data: nothing to write. `issues` holds only what a person or the assistant adds.
+The key is the issue's id (`issues.py tree.json --list` shows them); `question:<short name>` and `document:<short name>` exist only here.
+
+```jsonc
+"issues": {
+  "missing:<person>:born": {
+    "why": "what is known and why it is not enough",
+    "ask": "a better question, in the owner's language",    // moves the issue to the ones the owner can answer now
+    "tried": ["books, pages and searches already done"],
+    "steps": [{"do": "read|vpn|download|request|research|ask", "text": "…", "url": "optional", "mail": "optional text ready to send"}],
+    "skip": "reason"                                        // never shown or asked again
+  },
+  "question:<short name>": {"ask": "…", "person": "<id, optional>", "doc": "<doc key, optional>"}
+}
+```
+**`answers.json`**, next to `tree.json`, is written by the page "Por resolver": `{"<issue id>": {"choice": "text|read|other|m|f|alive|dead|done|research|unknown",
+"text": "… (with read and other, the reading chosen)", "date": "…", "applied": null}}`. The assistant reads it with `issues.py --answers` and closes each one with `--applied`. Keep it in git with the tree.
+
 ## Images
 `images/<key>.jpg` (or .jpeg/.png/.webp) for every `photo`, every `docs` key and every press `doc`. The doc
 image should be the **full scanned page** containing the entry (the viewer lets the reader zoom), not a
@@ -132,13 +151,14 @@ date needs `"died": "data desconhecida"`, or counts as possibly living and is le
 `scripts/build.py <tree.json> <images> site/public` writes `data/tree.json` (what every page needs), `data/cards.json`
 (`src`, `note`, `link`, `gradeWhy`, `ruledOut`: loaded with the first card), `data/docs.json` (transcriptions and references: loaded
 with the first document), `img/thumb/` (560 px previews) and `img/full/`. Only changed images are redone.
+With `--local`, which only `npm run dev` uses, it also writes `data/issues.json` for the page "Por resolver"; without it that file is removed.
 
 ## Validation (build fails on)
 Unknown ids in `root`, `focus`, `parents`, `children`, `partners`, `stories`, `press.people`, `places.people`,
-`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`; a `ruledOut` entry without `who` or `why`; `marks` with a box outside the page, an image of another document, a list as long as the text is not, or a doubt where there is no `[?]`.
+`groups`; `sib`, `siblings`, `docs.about`; a bad `siblings` status; `px` outside 400-4000 or `q` outside 30-95; unknown doc keys in person docs, stories and press; unknown `placeKey` or `home`; bad `status`/`grade`; a `ruledOut` entry without `who` or `why`; `marks` with a box outside the page, an image of another document, a list as long as the text is not, or a doubt where there is no `[?]`; an entry in `issues` with an unknown id, person, document, field or step.
 Warnings: places without coordinates, stories with neither doc nor person or without a marked `[[name]]`, people without a name or without `src`, a `ruledOut` entry without `src`, a site that differs from the skill's copy.
 
 **Before every build, also run the traceability audit** (stricter than the build):
 `python3 -I scripts/audit.py tree.json --images images` — see the script's docstring for the full check
 list (src on every named person, doc keys cited anywhere must exist, docs re-traceable via url/files,
-`files` paths on disk, a `siblings` status for every direct person, `ok` people with zero attached docs, docs attached to nobody, `[?]` without a doubt and replaced scans in documents with `marks`).
+`files` paths on disk, a `siblings` status for every direct person, `ok` people with zero attached docs, docs attached to nobody, `[?]` without a doubt and replaced scans in documents with `marks`, an entry in `issues` whose issue is closed).

@@ -74,6 +74,7 @@ session material (cookies/keys), which must never be committed to git or written
       copied to `docs/`).
 - [ ] How progress is recorded: `RESEARCH.md` (rounds, newest last) + `HANDOFF.md` (state + next steps),
       updated and committed at the end of every round.
+- [ ] **Who answers the open questions?** The page "Por resolver" of the local site asks them one at a time. Agree who sits down with it, and how often.
 - [ ] Definition of done for each round: audit clean (`scripts/audit.py`), build with zero warnings,
       cards spot-checked in a browser, RESEARCH.md/HANDOFF.md updated.
 

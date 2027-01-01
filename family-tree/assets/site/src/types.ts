@@ -113,6 +113,37 @@ export interface Place {
   people?: string[]
 }
 
+export type IssueKind = 'question' | 'reading' | 'alive' | 'document' | 'missing' | 'uncertain' | 'unconfirmed'
+export type IssueStep = 'read' | 'vpn' | 'download' | 'request' | 'research' | 'ask'
+
+/** Something not settled (data/issues.json, made by scripts/issues.py) */
+export interface Issue {
+  id: string
+  kind: IssueKind
+  /** the owner can answer it without research */
+  now: boolean
+  person?: string
+  doc?: string
+  at?: Doubt['at']
+  what?: string
+  value?: string
+  /** may be living: ask, never search */
+  living?: boolean
+  why?: string
+  ask?: string
+  tried?: string[]
+  steps?: { do: IssueStep; text: string; url?: string; mail?: string }[]
+}
+
+export type AnswerChoice =
+  'text' | 'read' | 'other' | 'm' | 'f' | 'alive' | 'dead' | 'done' | 'research' | 'unknown'
+export interface Answer {
+  choice: AnswerChoice
+  text: string
+  date: string
+  applied: { date: string; note: string } | null
+}
+
 export interface Tree {
   lang?: string
   title?: string
@@ -130,6 +161,8 @@ export interface Tree {
   press?: PressItem[]
   history?: [from: number, to: number | string, label?: string][]
   groups?: [string, string[]][]
+  /** how many things are not settled; only in `npm run dev` */
+  issues?: number
   /** width and height of the full image, and a version that changes with it */
   images: Record<string, [width: number, height: number, version: string]>
 }

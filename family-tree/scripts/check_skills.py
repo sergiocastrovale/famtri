@@ -81,6 +81,9 @@ def main():
         run("the scripts compile", py, "-I", "-m", "compileall", "-q", skills)
         run("create an empty project", py, "-I", tool("new_project.py"), project)
         run("audit", py, "-I", tool("audit.py"), "tree.json", "--images", "images", cwd=project, quiet=r"^(warning|ERROR):")
+        found = run("no open issues in an empty project", py, "-I", tool("issues.py"), "tree.json", cwd=project)
+        if not found.startswith("0 open issues"):
+            sys.exit(f"FAILED an empty project must have no issues\n{found}")
         run("GEDCOM export", py, "-I", tool("gedcom.py"), "tree.json", "empty.ged", "--include-living", cwd=project)
         run("GEDCOM check", py, "-I", tool("gedcom.py"), "--check", "empty.ged", cwd=project)
         page = os.path.join(tmp, "page")
@@ -99,6 +102,8 @@ def main():
             site = os.path.join(project, "site")
             run("install the site", npm, "ci", "--no-audit", "--no-fund", cwd=site)
             run("build the site", npm, "run", "build", cwd=site, quiet=r"^(warning:|no image for:)|\bwarn(ing)?\b.*(vite|rollup)")
+            if os.path.exists(os.path.join(site, "dist", "data", "issues.json")):
+                sys.exit("FAILED the published site must not have issues.json")
             run("the site equals the skill's copy", py, "-I", tool("new_project.py"), "--check-site", site)
     print("the skills work on their own")
 

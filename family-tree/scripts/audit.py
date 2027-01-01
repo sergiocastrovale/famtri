@@ -22,7 +22,8 @@ Checks (errors fail the audit, warnings are printed but don't fail):
          brothers and sisters must be searched, or marked `unsearched` with the reason;
   warn   the `siblings` status contradicts the tree (`none` with siblings present,
          `complete` with none recorded and no note);
-  warn   a document with `marks` has a [?] without a doubt, or its scan was replaced after it was marked.
+  warn   a document with `marks` has a [?] without a doubt, or its scan was replaced after it was marked;
+  warn   an entry in `issues` whose issue is no longer open.
 
 With --images <dir>, also warns when a doc/person key has no image file there.
 Exits 1 if any error was found, 0 otherwise.
@@ -30,6 +31,7 @@ Exits 1 if any error was found, 0 otherwise.
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import issues  # noqa: E402
 import mark_lines  # noqa: E402
 
 if len(sys.argv) < 2:
@@ -101,6 +103,14 @@ for key, d in docs.items():
         path = mark_lines.find_image(root_dir, image)
         if path and mark_lines.stamp(path) != old:
             warns.append(f"docs[{key}]: the scan '{image}' changed after it was marked — mark the lines again (scripts/mark_lines.py)")
+
+# what is written by hand about open issues, and answers nobody has used yet
+issue_errs, issue_warns = issues.problems(T)
+errs += issue_errs
+warns += issue_warns
+waiting = sum(not v.get("applied") for v in issues.read_answers(tree_p).values())
+if waiting:
+    print(f"answers of the owner to apply: {waiting} (scripts/issues.py {os.path.basename(tree_p)} --answers)")
 
 # siblings (rule 13): root, partners and every ancestor
 PAR, SIB = T.get("parents", {}), T.get("siblings", {})

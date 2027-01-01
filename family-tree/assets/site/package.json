@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "data": "python3 ../family-tree/scripts/build.py ../tree.json ../images public ../extra/images",
-    "dev": "npm run data && vite",
+    "dev": "npm run data -- --local && vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run data && npm run check && vite build",
     "preview": "vite preview",

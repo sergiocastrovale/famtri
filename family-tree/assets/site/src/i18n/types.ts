@@ -1,6 +1,6 @@
-import type { DocType, Grade, SiblingState } from '../types'
+import type { AnswerChoice, DocType, Grade, IssueKind, IssueStep, SiblingState } from '../types'
 
-export type PageName = 'tree' | 'stories' | 'docs' | 'press' | 'time' | 'map' | 'open' | 'list' | 'how'
+export type PageName = 'tree' | 'stories' | 'docs' | 'press' | 'time' | 'map' | 'open' | 'list' | 'todo' | 'how'
 /** Side of the family, seen from the person in the centre: a = father, b = mother */
 export type Side = 'a' | 'b' | null
 
@@ -147,7 +147,43 @@ export interface Strings {
   year: string
   zoomIn: string
   zoomOut: string
+  todo: TodoTexts
   how: HowTexts
+}
+
+/** The page of what is not settled */
+export interface TodoTexts {
+  tabs: Record<'now' | 'later' | 'answered', string>
+  all: string
+  kinds: Record<IssueKind, string>
+  what: Record<'missing' | 'uncertain', Record<string, string>>
+  unconfirmed: string
+  alive: string
+  isAlive: string
+  isDead: string
+  sexQ: string
+  man: string
+  woman: string
+  readQ: string
+  readPh: string
+  cannotRead: string
+  knowPh: string
+  save: string
+  done: string
+  research: string
+  unknown: string
+  skip: string
+  change: string
+  waiting: string
+  applied(note: string): string
+  choices: Record<AnswerChoice, string>
+  tried: string
+  steps: string
+  do: Record<IssueStep, string>
+  mail: string
+  none: string
+  siblings: string
+  failed: string
 }
 
 /** The «how it works» page */
