@@ -37,6 +37,7 @@ family-tree/
     geneweb_import.py           add all the ancestors and siblings such a base knows
     atesempre.mjs               search recent death notices (north of Portugal): full names, birth, parents
     margin_sheets.py            contact sheets of the page margins, to find a name in a book without an index
+    clear_crop.py               enlarged crops with the background removed, to read faint or stained ink
     digitarq_book.py            download Digitarq book pages (rate-limit aware)
     digitarq_search_index.py    page ranges + contact sheets for reading indexes
     geneapt.py                  search GeneaPT: parish records and passports of the whole country (no login)

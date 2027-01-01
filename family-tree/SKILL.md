@@ -229,6 +229,7 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
    Where the margin has only a first name, the parents are in the text: use `--whole`.
    For books of about 1860–1911 without an index, `python3 -I scripts/margin_sheets.py <book> <first> <last> <prefix>` puts the margins
    side by side: the names of six images at a glance.
+   Faint or stained ink: `python3 -I scripts/clear_crop.py <out.png> <zoom> <page.jpg>:<x0>:<y0>:<x1>:<y1>` removes the background. For reading only, never for the site.
    `archeevo_book.py` ends by naming the pages it could not fetch: a range with a missing page does not count as read.
    Crop each hit to the single entry, keeping the original page saved alongside the crop.
 4. **Scale with agents.** For a book of 200+ images, split image ranges across sub-agents with a shared
