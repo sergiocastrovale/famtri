@@ -66,6 +66,8 @@ Never ask for or type the owner's passwords — the owner logs in themselves, yo
 3. **Read at full resolution yourself.** Sub-agents may scan books, but you open every crop you
    publish and check names, dates and parents. Mark unreadable letters `[?]`. Do not normalise spelling
    in transcriptions (keep "Joze", "Freytas"); modernise only in the plain summary.
+   Small place names (hamlets, estates) are easy to misread: compare them with the other records of the parish, and use today's
+   name in notes, summaries and stories. When the owner corrects one, reopen the page: the transcription may be wrong too.
 4. **Deductions are labelled** in stories and notes ("Dedução: …"). Don't invent motives or wealth.
    **Keep every find of reasonable quality**, with an honest status, instead of discarding it: a database entry not yet
    checked, a child who died unnamed ("Criança sem nome"), a record that names only the mother (say so in the `note`).
